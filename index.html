@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScholarSpace (by Third Space) — Cari 134 Beasiswa Dunia Gratis</title>
+  <title>ScholarSpace (by ThirdSpace.Project) — Cari 134 Beasiswa Dunia Gratis</title>
+  <!-- Browser Tab Favicon: otomatis membaca logo-thirdspace.png di GitHub, dengan fallback SVG resmi ThirdSpace.Project -->
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="logo-thirdspace.png" />
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +13,27 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Otomatis pasang fallback SVG favicon jika logo-thirdspace.png belum diunggah ke GitHub
+    (function ensureTabFavicon() {
+      const fallbackSvg = "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+        '<rect width="64" height="64" rx="16" fill="#0F172A"/>' +
+        '<circle cx="24" cy="32" r="13" fill="none" stroke="#38BDF8" stroke-width="3.5"/>' +
+        '<circle cx="34" cy="26" r="13" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>' +
+        '<circle cx="38" cy="38" r="13" fill="none" stroke="#10B981" stroke-width="3.5"/>' +
+        '</svg>'
+      );
+      const imgProbe = new Image();
+      imgProbe.onerror = function () {
+        const linkEl = document.getElementById('dynamicFavicon');
+        if (linkEl) {
+          linkEl.type = 'image/svg+xml';
+          linkEl.href = fallbackSvg;
+        }
+      };
+      imgProbe.src = 'logo-thirdspace.png';
+    })();
+
     tailwind.config = {
       theme: {
         extend: {
@@ -91,13 +114,14 @@
         </div>
 
         <!-- Docked Brand Logo (Hidden in Hero Mode, Visible in Results Mode) -->
-        <button id="dockedLogoBtn" onclick="switchToHeroMode()" class="hidden items-center gap-2 text-left shrink-0 group focus:outline-none">
-          <div class="w-8 h-8 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-sm tracking-tight group-hover:bg-navy-800 transition">
-            S<span class="text-emerald-400">.</span>
+        <button id="dockedLogoBtn" onclick="switchToHeroMode()" class="hidden items-center gap-2.5 text-left shrink-0 group focus:outline-none">
+          <div class="w-8 h-8 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-sm tracking-tight group-hover:bg-navy-800 transition overflow-hidden border border-slate-200/80">
+            <img src="logo-thirdspace.png" alt="ThirdSpace.Project" class="w-full h-full object-contain bg-white p-0.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden w-full h-full items-center justify-center font-extrabold text-sm text-white">S<span class="text-emerald-400">.</span></span>
           </div>
           <div class="hidden sm:block leading-tight">
             <span class="font-extrabold text-base tracking-tight text-navy-900">Scholar<span class="text-navy-800">Space</span></span>
-            <span class="block text-[10px] font-medium text-slate-400 -mt-0.5">by Third Space</span>
+            <span class="block text-[10px] font-medium text-slate-400 -mt-0.5">by ThirdSpace.Project</span>
           </div>
         </button>
 
@@ -148,14 +172,14 @@
           <span id="favCountBadge" class="bg-navy-900 text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
         </button>
 
-        <!-- Menu 5: 9-Dots Google-style App Launcher ("Ekosistem Third Space") -->
+        <!-- Menu 5: 9-Dots Google-style App Launcher ("Ekosistem ThirdSpace.Project") -->
         <div class="relative">
           <button
             id="appLauncherBtn"
             onclick="toggleAppLauncher(event)"
             class="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-navy-900 transition focus:outline-none"
-            title="Ekosistem Third Space & Menu Lainnya"
-            aria-label="Ekosistem Third Space"
+            title="Ekosistem ThirdSpace.Project & Menu Lainnya"
+            aria-label="Ekosistem ThirdSpace.Project"
           >
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
               <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
@@ -183,9 +207,19 @@
               </div>
             </div>
 
-            <!-- Third Space Ecosystem Apps -->
+            <!-- ThirdSpace.Project Ecosystem Apps -->
             <div class="flex items-center justify-between px-2 mb-2.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ekosistem Third Space</span>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-navy-900 flex items-center justify-center overflow-hidden shrink-0">
+                  <img src="logo-thirdspace.png" alt="ThirdSpace.Project" class="w-full h-full object-contain bg-white p-0.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <svg class="hidden w-3.5 h-3.5" viewBox="0 0 64 64" fill="none">
+                    <circle cx="24" cy="32" r="13" stroke="#38BDF8" stroke-width="5"/>
+                    <circle cx="34" cy="26" r="13" stroke="#FFFFFF" stroke-width="5"/>
+                    <circle cx="38" cy="38" r="13" stroke="#10B981" stroke-width="5"/>
+                  </svg>
+                </span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Ekosistem ThirdSpace.Project</span>
+              </div>
               <span class="text-[11px] font-semibold text-navy-800 bg-blue-50 px-2 py-0.5 rounded-full">thirdspace.id</span>
             </div>
 
@@ -258,17 +292,30 @@
       
       <!-- Brand Wordmark (Google-Inspired Clean Typographic Logo) -->
       <div class="mb-7 select-none">
-        <div class="inline-flex items-center justify-center gap-2.5 mb-1.5">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">
-            S<span class="text-emerald-400">.</span>
+        <div class="inline-flex items-center justify-center gap-3 mb-2">
+          <!-- Logo Emblem ThirdSpace.Project (Otomatis memuat logo-thirdspace.png dengan fallback SVG) -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-navy-900 text-white flex items-center justify-center shadow-sm overflow-hidden border border-slate-200/90 shrink-0">
+            <img src="logo-thirdspace.png" alt="Logo ThirdSpace.Project" class="w-full h-full object-contain bg-white p-1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-full h-full items-center justify-center bg-navy-900">
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+                <circle cx="24" cy="32" r="13" stroke="#38BDF8" stroke-width="4"/>
+                <circle cx="34" cy="26" r="13" stroke="#FFFFFF" stroke-width="4"/>
+                <circle cx="38" cy="38" r="13" stroke="#10B981" stroke-width="4"/>
+              </svg>
+            </div>
           </div>
           <h1 class="text-4xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight text-navy-900 leading-none">
             Scholar<span class="text-navy-800">Space</span>
           </h1>
         </div>
-        <p class="text-xs sm:text-sm font-semibold tracking-wide text-slate-500">
-          by <span class="text-navy-900 font-bold">Third Space</span> • Mesin Pencari Beasiswa Dunia untuk Pelajar Indonesia
-        </p>
+        <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wide text-slate-500">
+          <span class="inline-flex items-center gap-1.5 bg-slate-100/90 border border-slate-200/80 px-2.5 py-0.5 rounded-full text-navy-900 font-bold">
+            <img src="logo-thirdspace.png" alt="" class="w-4 h-4 object-contain rounded-xs" onerror="this.style.display='none';" />
+            <span>by ThirdSpace.Project</span>
+          </span>
+          <span class="hidden sm:inline text-slate-300">•</span>
+          <span>Mesin Pencari Beasiswa Dunia untuk Pelajar Indonesia</span>
+        </div>
       </div>
 
       <!-- Dominant Pill Search Input (max-width: 680px, height: 56px) -->
@@ -318,73 +365,33 @@
         </button>
       </div>
 
-      <!-- 8 Google New Tab–Style Quick Shortcut Circles / Chips -->
-      <div class="mt-9 w-full max-w-[640px]">
+      <!-- 3 Clean Degree Quick Shortcut Circles (S1, S2, S3 & Riset) -->
+      <div class="mt-9 w-full max-w-[360px]">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3.5">Pintasan Pencarian Cepat</p>
-        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-3">
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 justify-items-center">
           
           <!-- 1. Beasiswa S1 -->
-          <button onclick="applyQuickShortcut({ jenjang: 'S1' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+          <button onclick="applyQuickShortcut({ jenjang: 'S1' })" class="group flex flex-col items-center gap-2 p-2.5 rounded-2xl hover:bg-slate-50 transition w-full">
             <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-navy-800 flex items-center justify-center font-extrabold text-sm border border-blue-100 transition">
               S1
             </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Beasiswa S1</span>
+            <span class="text-xs font-semibold text-slate-600 group-hover:text-navy-900 leading-tight">Beasiswa S1</span>
           </button>
 
           <!-- 2. Beasiswa S2 -->
-          <button onclick="applyQuickShortcut({ jenjang: 'S2' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+          <button onclick="applyQuickShortcut({ jenjang: 'S2' })" class="group flex flex-col items-center gap-2 p-2.5 rounded-2xl hover:bg-slate-50 transition w-full">
             <div class="w-12 h-12 rounded-full bg-indigo-50 group-hover:bg-indigo-100 text-indigo-800 flex items-center justify-center font-extrabold text-sm border border-indigo-100 transition">
               S2
             </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Beasiswa S2</span>
+            <span class="text-xs font-semibold text-slate-600 group-hover:text-navy-900 leading-tight">Beasiswa S2</span>
           </button>
 
           <!-- 3. Beasiswa S3 / Riset -->
-          <button onclick="applyQuickShortcut({ jenjang: 'S3' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+          <button onclick="applyQuickShortcut({ jenjang: 'S3' })" class="group flex flex-col items-center gap-2 p-2.5 rounded-2xl hover:bg-slate-50 transition w-full">
             <div class="w-12 h-12 rounded-full bg-purple-50 group-hover:bg-purple-100 text-purple-800 flex items-center justify-center font-extrabold text-sm border border-purple-100 transition">
               S3
             </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">S3 & Riset</span>
-          </button>
-
-          <!-- 4. Fully Funded -->
-          <button onclick="applyQuickShortcut({ pendanaan: 'Fully Funded' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
-            <div class="w-12 h-12 rounded-full bg-emerald-50 group-hover:bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg border border-emerald-100 transition">
-              💎
-            </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Fully Funded</span>
-          </button>
-
-          <!-- 5. Tanpa IELTS -->
-          <button onclick="applyQuickShortcut({ tag: 'Tanpa IELTS' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
-            <div class="w-12 h-12 rounded-full bg-amber-50 group-hover:bg-amber-100 text-amber-700 flex items-center justify-center text-lg border border-amber-100 transition">
-              🗣️
-            </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Tanpa IELTS</span>
-          </button>
-
-          <!-- 6. Tanpa LoA Awal -->
-          <button onclick="applyQuickShortcut({ tag: 'Tanpa LoA Awal' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
-            <div class="w-12 h-12 rounded-full bg-teal-50 group-hover:bg-teal-100 text-teal-700 flex items-center justify-center text-lg border border-teal-100 transition">
-              📄
-            </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Tanpa LoA Awal</span>
-          </button>
-
-          <!-- 7. Benua Asia & Eropa -->
-          <button onclick="applyQuickShortcut({ regionGroup: 'AsiaEropa' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
-            <div class="w-12 h-12 rounded-full bg-sky-50 group-hover:bg-sky-100 text-sky-700 flex items-center justify-center text-lg border border-sky-100 transition">
-              🌍
-            </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Asia & Eropa</span>
-          </button>
-
-          <!-- 8. Beasiswa RI (LPDP dll) -->
-          <button onclick="applyQuickShortcut({ wilayah: 'Nasional RI' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
-            <div class="w-12 h-12 rounded-full bg-rose-50 group-hover:bg-rose-100 text-rose-700 flex items-center justify-center text-lg border border-rose-100 transition">
-              🇮🇩
-            </div>
-            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Beasiswa RI</span>
+            <span class="text-xs font-semibold text-slate-600 group-hover:text-navy-900 leading-tight">S3 & Riset</span>
           </button>
 
         </div>
@@ -443,6 +450,15 @@
             <option value="Partial">Partial</option>
           </select>
 
+          <!-- Filter: Kuartal Buka -->
+          <select id="filterKuartal" onchange="renderResults()" class="shrink-0 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-navy-800">
+            <option value="Semua">Jadwal: Semua Kuartal</option>
+            <option value="Q1">Buka Q1 (Jan – Mar)</option>
+            <option value="Q2">Buka Q2 (Apr – Jun)</option>
+            <option value="Q3">Buka Q3 (Jul – Sep)</option>
+            <option value="Q4">Buka Q4 (Okt – Des)</option>
+          </select>
+
           <!-- Filter Chips: Syarat Khusus -->
           <button
             id="chipTanpaIelts"
@@ -481,10 +497,10 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
         <div>
           <p id="resultsCountText" class="text-sm font-semibold text-slate-700">
-            Menampilkan 16 program unggulan terverifikasi
+            Menampilkan 18 program unggulan terverifikasi
           </p>
           <p class="text-xs text-slate-400">
-            Prototipe interaktif menampilkan 16 sampel terverifikasi dari total 134 program aktif di database ScholarSpace.
+            Prototipe interaktif menampilkan 18 sampel terverifikasi dari total 134 program aktif di database ScholarSpace.
           </p>
         </div>
         <button onclick="openModal('ebookModal')" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-xl transition">
@@ -514,17 +530,42 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- 4. MINIMAL ANCHORED FOOTER                                -->
+  <!-- 4. MINIMAL ANCHORED FOOTER WITH TIM PENGEMBANG ICON       -->
   <!-- ========================================================= -->
-  <footer class="w-full border-t border-slate-200/70 bg-slate-50/80 text-slate-500 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <p>
-        Bagian dari <strong class="text-slate-700 font-semibold">Ekosistem Third Space</strong> • Data Audit Desember 2026 • Akses Terbuka Gratis (Rp0)
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+  <footer class="w-full border-t border-slate-200/80 bg-slate-50/90 text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+        <span class="w-5 h-5 rounded-md bg-navy-900 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="logo-thirdspace.png" alt="ThirdSpace.Project" class="w-full h-full object-contain bg-white p-0.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg class="hidden w-3.5 h-3.5" viewBox="0 0 64 64" fill="none">
+            <circle cx="24" cy="32" r="13" stroke="#38BDF8" stroke-width="5"/>
+            <circle cx="34" cy="26" r="13" stroke="#FFFFFF" stroke-width="5"/>
+            <circle cx="38" cy="38" r="13" stroke="#10B981" stroke-width="5"/>
+          </svg>
+        </span>
+        <p>
+          Bagian dari <strong class="text-slate-800 font-semibold">Ekosistem ThirdSpace.Project</strong> • Data Audit Desember 2026 • Akses Terbuka Gratis (Rp0)
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-medium">
         <button onclick="openModal('ebookModal')" class="hover:text-navy-900 transition">E-Book Ber-ISBN</button>
         <button onclick="openModal('auditModal')" class="hover:text-navy-900 transition">Daftar Audit (11)</button>
         <button onclick="openModal('trainingModal')" class="hover:text-navy-900 transition">Pelatihan & Kemitraan</button>
+        <!-- Prominent Footer Icon Button: Tentang & Tim Pengembang -->
+        <button
+          onclick="openModal('teamModal')"
+          class="inline-flex items-center gap-1.5 text-navy-900 font-bold bg-white hover:bg-blue-50 border border-slate-200 hover:border-navy-800/30 px-3 py-1.5 rounded-full shadow-2xs transition"
+          title="Lihat Profil & Susunan Tim Pengembang ScholarSpace"
+        >
+          <svg class="w-3.5 h-3.5 text-navy-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Tentang & Tim Pengembang</span>
+        </button>
       </div>
     </div>
   </footer>
@@ -715,7 +756,7 @@
             <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
               <input type="checkbox" required class="mt-0.5 rounded border-slate-300 text-navy-900 focus:ring-navy-800" />
               <span class="text-[11px] text-slate-500 leading-relaxed">
-                Saya menyetujui ketentuan privasi (UU PDP) dan bersedia menerima pembaruan jadwal beasiswa serta edisi revisi e-book dari Third Space.
+                Saya menyetujui ketentuan privasi (UU PDP) dan bersedia menerima pembaruan jadwal beasiswa serta edisi revisi e-book dari ThirdSpace.Project.
               </span>
             </label>
 
@@ -745,7 +786,7 @@
     <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up my-auto" onclick="event.stopPropagation()">
       <div class="px-6 py-5 bg-slate-50 border-b border-slate-200/80 flex items-start justify-between gap-4">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-navy-800 bg-blue-50 px-2.5 py-0.5 rounded-full">Program Ekosistem Third Space</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-navy-800 bg-blue-50 px-2.5 py-0.5 rounded-full">Program Ekosistem ThirdSpace.Project</span>
           <h2 class="text-xl font-extrabold text-navy-900 mt-1">Pelatihan Guru & Pendampingan Beasiswa</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Mendukung keberlanjutan akses pendidikan gratis bagi sekolah dan pelajar Indonesia.</p>
         </div>
@@ -805,6 +846,107 @@
     </div>
   </div>
 
+  <!-- MODAL E: TENTANG & TIM PENGEMBANG (THIRDSPACE.PROJECT) -->
+  <div id="teamModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'teamModal')">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up my-auto" onclick="event.stopPropagation()">
+      <!-- Header with ThirdSpace.Project Logo -->
+      <div class="px-6 py-5 bg-navy-900 text-white flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center overflow-hidden shrink-0 p-1 shadow-sm">
+            <img src="logo-thirdspace.png" alt="Logo ThirdSpace.Project" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-full h-full items-center justify-center bg-navy-900 rounded-xl">
+              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+                <circle cx="24" cy="32" r="13" stroke="#38BDF8" stroke-width="4.5"/>
+                <circle cx="34" cy="26" r="13" stroke="#FFFFFF" stroke-width="4.5"/>
+                <circle cx="38" cy="38" r="13" stroke="#10B981" stroke-width="4.5"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+              Inisiatif Pendidikan Terbuka (Rp0)
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1">Tentang & Tim Pengembang</h2>
+            <p class="text-xs text-slate-300">ScholarSpace — Bagian dari Ekosistem ThirdSpace.Project</p>
+          </div>
+        </div>
+        <button onclick="closeModal('teamModal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition" aria-label="Tutup">✕</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 max-h-[70vh] overflow-y-auto space-y-5">
+        <!-- Tentang Gerakan ThirdSpace.Project -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <strong class="text-navy-900">ScholarSpace (by ThirdSpace.Project)</strong> hadir sebagai ruang ketiga yang inklusif di luar rumah dan ruang kelas untuk membuka akses informasi <strong class="text-navy-900">134 beasiswa dunia terverifikasi</strong> beserta <strong class="text-navy-900">11 catatan audit program non-aktif</strong> secara 100% gratis bagi pelajar, mahasiswa, dan pendidik di seluruh Indonesia.
+        </div>
+
+        <!-- Susunan Tim Pengembang -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Susunan Tim Pengembang & Kurasi</h3>
+            <span class="text-[11px] font-semibold text-navy-800 bg-blue-50 px-2.5 py-0.5 rounded-full">Audit Desember 2026</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Koordinator -->
+            <div class="p-4 rounded-2xl border border-blue-200/80 bg-blue-50/40 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                RB
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-navy-800 bg-blue-100 px-2 py-0.5 rounded-full">Koordinator</span>
+                <p class="text-sm sm:text-base font-extrabold text-navy-900 mt-1">Rasyid Bey</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pengarah arsitektur ekosistem, koordinasi lintas divisi, dan pengembangan platform.</p>
+              </div>
+            </div>
+
+            <!-- Editor -->
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                HL
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Editor</span>
+                <p class="text-sm sm:text-base font-extrabold text-navy-900 mt-1">Hilmi</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Penyelarasan redaksional, struktur panduan, dan keterbacaan naskah e-book ber-ISBN.</p>
+              </div>
+            </div>
+
+            <!-- Verifikator -->
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                TUI
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">Verifikator</span>
+                <p class="text-sm sm:text-base font-extrabold text-navy-900 mt-1">Tara, Ulch, dan Iqmal</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Audit tautan resmi 145 program, pengecekan kelayakan WNI, dan validasi QR Code.</p>
+              </div>
+            </div>
+
+            <!-- Evaluator -->
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                BB
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Evaluator</span>
+                <p class="text-sm sm:text-base font-extrabold text-navy-900 mt-1">Babalim</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Evaluasi mutu materi, uji kelayakan pengalaman pengguna, dan penjaminan standar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ecosystem Strip -->
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span>Ekosistem: <strong class="text-slate-700">ScholarSpace • TSCI • Design Thinking • Eco-Sasi</strong></span>
+          <span class="font-semibold text-emerald-700">Lisensi Akses Terbuka Gratis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toastNotification" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl border border-white/10 animate-fade-up">
     Notifikasi
@@ -825,6 +967,7 @@
         wilayah: 'Asia',
         jenjang: ['S1', 'S2', 'S3', 'Riset'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q2',
         jadwal: 'Buka April – Mei (Jalur Kedutaan / G-to-G)',
         cakupan: 'Biaya kuliah 100%, tunjangan hidup bulanan ¥117.000–¥145.000, tiket pesawat PP Indonesia–Jepang, serta pembebasan biaya visa.',
         syaratUmum: 'WNI; usia maks. 24 tahun (S1) atau 34 tahun (S2/S3); IPK/nilai rapor memadai; sehat jasmani dan rohani.',
@@ -842,6 +985,7 @@
         wilayah: 'Eropa',
         jenjang: ['S1', 'S2', 'S3', 'Riset'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
         jadwal: 'Buka 10 Januari – 20 Februari setiap tahun',
         cakupan: 'Biaya kuliah penuh, asrama gratis, tunjangan hidup bulanan, tiket pesawat PP awal & akhir studi, asuransi kesehatan, serta kursus bahasa Turki 1 tahun.',
         syaratUmum: 'Nilai akademik min. 70% (S1), 75% (S2/S3), dan 90% (Kedokteran/Farmasi). Batas usia maks. 21 tahun (S1), 30 tahun (S2), 35 tahun (S3).',
@@ -859,6 +1003,7 @@
         wilayah: 'Australia & Oseania',
         jenjang: ['S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
         jadwal: 'Buka Februari – April (Siklus tahunan)',
         cakupan: 'Biaya kuliah penuh, tiket pesawat PP, tunjangan penempatan, tunjangan hidup dua mingguan, asuransi OSHC, serta pelatihan bahasa prakeberangkatan (PDT/EAP) di Indonesia.',
         syaratUmum: 'WNI melamar dari Indonesia; IPK min. 2,9 (atau 2,75 untuk Equity Target Group / 15 provinsi afirmasi); IELTS min. 6.0 (ETG/PNS) atau 6.5 (umum).',
@@ -876,6 +1021,7 @@
         wilayah: 'Nasional RI',
         jenjang: ['S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
         jadwal: 'Buka 2 Tahap per Tahun (Tahap 1: Jan–Feb, Tahap 2: Jun–Jul)',
         cakupan: 'Dana pendidikan (SPP, pendaftaran, tunjangan buku, penelitian tesis/disertasi, seminar internasional) dan dana pendukung (transportasi, visa, asuransi, biaya hidup bulanan).',
         syaratUmum: 'WNI; IPK min. 3,00 (S2) atau 3,25 (S3); batas usia maks. 35 tahun (S2) dan 40 tahun (S3) untuk jalur reguler; sertifikat bahasa Inggris resmi (IELTS/TOEFL iBT/PTE).',
@@ -893,6 +1039,7 @@
         wilayah: 'Eropa',
         jenjang: ['S2'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q3',
         jadwal: 'Buka Agustus – November setiap tahun',
         cakupan: 'Biaya kuliah penuh (1 tahun program Master), tunjangan hidup bulanan, tiket pesawat PP kelas ekonomi, tunjangan kedatangan, serta biaya visa Inggris.',
         syaratUmum: 'WNI; memiliki gelar sarjana (S1); memiliki pengalaman kerja minimal 2 tahun (setara 2.800 jam kerja penuh waktu/paruh waktu/magang profesional); tanpa batas usia atas.',
@@ -910,6 +1057,7 @@
         wilayah: 'Eropa',
         jenjang: ['S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q3',
         jadwal: 'Buka Agustus – Oktober (bervariasi tiap program studi)',
         cakupan: 'Tunjangan bulanan €992 (S2) atau €1.300 (S3), pembebasan biaya kuliah, asuransi kesehatan, subsidi tiket perjalanan, serta kursus bahasa Jerman.',
         syaratUmum: 'Lulusan S1 dengan IPK baik; memiliki pengalaman kerja relevan minimal 2 tahun setelah lulus S1; skor IELTS min. 6.0 / TOEFL iBT 80.',
@@ -927,6 +1075,7 @@
         wilayah: 'Eropa',
         jenjang: ['S2'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q4',
         jadwal: 'Buka Oktober – Januari setiap tahun',
         cakupan: 'Biaya kuliah penuh di 2–4 universitas berbeda di Eropa, tunjangan bulanan €1.400 per bulan (mencakup biaya hidup, perjalanan, dan akomodasi), serta asuransi kesehatan.',
         syaratUmum: 'Terbuka untuk WNI; lulusan S1 atau mahasiswa tingkat akhir yang akan lulus sebelum perkuliahan dimulai; bukti kemahiran bahasa Inggris (IELTS/TOEFL).',
@@ -944,6 +1093,7 @@
         wilayah: 'Amerika',
         jenjang: ['S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
         jadwal: 'Tenggat pendaftaran sekitar 15 Februari setiap tahun',
         cakupan: 'Biaya kuliah penuh, tunjangan hidup bulanan, tiket pesawat PP, asuransi kesehatan dan kecelakaan, serta dukungan pengurusan visa J-1.',
         syaratUmum: 'WNI; IPK min. 3,00; skor TOEFL ITP min. 550 / IELTS 6.5 (S2) atau TOEFL ITP 575 / IELTS 7.0 (S3); kualitas kepemimpinan dan komitmen pengabdian.',
@@ -961,6 +1111,7 @@
         wilayah: 'Asia',
         jenjang: ['S1', 'S2', 'S3', 'Riset'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
         jadwal: 'Jalur S1: September–Oktober | Jalur S2/S3: Februari–Maret',
         cakupan: 'Biaya kuliah penuh, kursus bahasa Korea intensif 1 tahun, tunjangan hidup bulanan, tiket pesawat PP, tunjangan kedatangan, asuransi kesehatan, dan hibah riset.',
         syaratUmum: 'WNI; IPK min. 2,64 dari 4,00 (atau masuk peringkat 20% teratas); usia di bawah 25 tahun (S1) atau di bawah 40 tahun (S2/S3).',
@@ -978,6 +1129,7 @@
         wilayah: 'Eropa',
         jenjang: ['S1', 'S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q4',
         jadwal: 'Buka November – 15 Januari setiap tahun',
         cakupan: 'Bebas biaya kuliah 100%, tunjangan hidup bulanan, kontribusi akomodasi asrama, serta layanan asuransi kesehatan selama studi di Hungaria.',
         syaratUmum: 'WNI; memenuhi syarat akademik program studi yang dipilih di universitas mitra Hungaria (seperti University of Debrecen, ELTE, BME).',
@@ -995,6 +1147,7 @@
         wilayah: 'Timur Tengah',
         jenjang: ['S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q3',
         jadwal: 'Buka sepanjang tahun dalam beberapa gelombang (Agustus – Januari)',
         cakupan: 'Biaya kuliah 100%, tunjangan hidup tahunan sangat kompetitif ($20.000–$30.000/tahun), akomodasi modern di dalam kampus gratis, asuransi kesehatan, dan biaya relokasi.',
         syaratUmum: 'Terbuka untuk seluruh WNI di bidang STEM (Sains, Teknologi, Teknik, Matematika); IPK kompetitif; skor IELTS min. 6.5 atau TOEFL iBT 79.',
@@ -1012,6 +1165,7 @@
         wilayah: 'Eropa',
         jenjang: ['S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q3',
         jadwal: 'Buka September – Desember / Januari (sesuai tenggat jurusan Cambridge)',
         cakupan: 'Seluruh biaya kuliah University of Cambridge, tunjangan hidup £21.000/tahun, tiket pesawat PP, biaya visa dan IHS, serta dana pengembangan akademik dan keluarga.',
         syaratUmum: 'Warga negara di luar Inggris (termasuk WNI); prestasi akademik luar biasa; kapasitas kepemimpinan dan komitmen meningkatkan kesejahteraan masyarakat.',
@@ -1029,6 +1183,7 @@
         wilayah: 'Nasional RI',
         jenjang: ['S1'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q2',
         jadwal: 'Mengikuti kalender seleksi perguruan tinggi luar negeri (Gelombang 1 & 2)',
         cakupan: 'Biaya pendidikan penuh di universitas top dunia, biaya hidup bulanan, tiket pesawat PP, asuransi kesehatan, tunjangan buku, dan biaya kedatangan.',
         syaratUmum: 'WNI siswa kelas 12 SMA/MA/SMK berprestasi akademik/non-akademik tingkat nasional maupun internasional yang diterima di perguruan tinggi tujuan.',
@@ -1046,6 +1201,7 @@
         wilayah: 'Asia',
         jenjang: ['S1', 'S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q4',
         jadwal: 'Buka Desember – 15 Maret setiap tahun',
         cakupan: 'Biaya kuliah penuh, tiket pesawat PP kelas ekonomi, asrama mahasiswa, asuransi kesehatan, biaya buku teks, serta tunjangan hidup bulanan (NT$12.000–NT$17.000).',
         syaratUmum: 'WNI; memenuhi syarat masuk universitas mitra TaiwanICDF di program berbahasa Inggris; bukti kemahiran bahasa Inggris sesuai ketentuan program studi.',
@@ -1063,6 +1219,7 @@
         wilayah: 'Australia & Oseania',
         jenjang: ['S1', 'S2', 'S3'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
         jadwal: 'Buka 1 Februari – 28 Februari setiap tahun',
         cakupan: 'Biaya kuliah penuh, tunjangan hidup mingguan NZ$531, tunjangan pendirian NZ$3.000, asuransi kesehatan dan perjalanan, tiket pesawat PP, serta bantuan riset.',
         syaratUmum: 'WNI berdomisili di Indonesia minimal 2 tahun terakhir; pengalaman kerja min. 1 tahun penuh waktu (atau 2 tahun paruh waktu); prioritas kawasan Indonesia Timur.',
@@ -1080,6 +1237,7 @@
         wilayah: 'Amerika',
         jenjang: ['S3', 'Riset'],
         pendanaan: 'Fully Funded',
+        kuartal: 'Q3',
         jadwal: 'Tenggat internal universitas Kanada: September – November',
         cakupan: 'Hibah riset doktoral CGRS-D sebesar CAD $40.000/tahun (hingga 3 tahun) atau postdoctoral CPRA sebesar CAD $70.000/tahun (2 tahun).',
         syaratUmum: 'Terbuka bagi peneliti internasional (termasuk WNI) yang menempuh studi S3 atau riset pascadoktoral di institusi akademik Kanada yang memenuhi syarat.',
@@ -1087,6 +1245,42 @@
         tips: 'Skema CGRS-D dan CPRA merupakan penyatuan resmi pemerintah Kanada yang menggantikan program Vanier CGS dan Banting Postdoctoral Fellowships.',
         tags: [],
         url: 'https://www.nserc-crsng.gc.ca'
+      },
+      {
+        id: 'jjwbgsp-global',
+        nama: 'Joint Japan/World Bank Graduate Scholarship (JJ/WBGSP)',
+        penyelenggara: 'Bank Dunia & Pemerintah Jepang',
+        negara: 'Lintas Negara (AS, Eropa, Jepang)',
+        bendera: '🌐',
+        wilayah: 'Global',
+        jenjang: ['S2'],
+        pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
+        jadwal: 'Buka 2 Gelombang: Jan–Feb (Window 1) & Mar–Mei (Window 2)',
+        cakupan: 'Biaya kuliah penuh di 40+ program studi mitra pembangunan, tunjangan hidup bulanan, tiket pesawat PP plus tunjangan perjalanan $600 per perjalanan, dan asuransi kesehatan.',
+        syaratUmum: 'Warga negara anggota Bank Dunia (termasuk WNI); lulus S1 minimal 3 tahun sebelum tenggat; memiliki pengalaman kerja profesional bidang pembangunan min. 3 tahun.',
+        syaratKhusus: 'Wajib memegang LoA Unconditional terlebih dahulu dari salah satu program studi mitra JJ/WBGSP; 2 surat rekomendasi profesional; esai komitmen pembangunan.',
+        tips: 'Pastikan program Master pilihanmu tercantum dalam daftar Participating Programs JJ/WBGSP tahun berjalan sebelum mendaftar beasiswanya.',
+        tags: [],
+        url: 'https://www.worldbank.org/en/programs/scholarships/jj-wbgsp'
+      },
+      {
+        id: 'sisgp-se',
+        nama: 'Swedish Institute Scholarships (SISGP)',
+        penyelenggara: 'Swedish Institute (Pemerintah Swedia)',
+        negara: 'Swedia',
+        bendera: '🇸🇪',
+        wilayah: 'Eropa',
+        jenjang: ['S2'],
+        pendanaan: 'Fully Funded',
+        kuartal: 'Q1',
+        jadwal: 'Admisi kampus: Okt–15 Jan | Portal beasiswa SI: Februari',
+        cakupan: 'Biaya kuliah penuh langsung ke universitas Swedia, tunjangan hidup SEK 12.000/bulan, hibah perjalanan SEK 15.000, asuransi kesehatan, dan keanggotaan jaringan SI.',
+        syaratUmum: 'WNI (Indonesia masuk daftar negara layak SISGP); memiliki pengalaman kerja penuh/paruh waktu minimal 3.000 jam; rekam jejak kepemimpinan.',
+        syaratKhusus: 'Mendaftar program Master di portal UniversityAdmissions.se terlebih dahulu; CV dan bukti pengalaman kerja/kepemimpinan sesuai templat resmi SI; surat referensi.',
+        tips: 'Semua dokumen pendaftaran SISGP wajib menggunakan formulir templat standar yang disediakan Swedish Institute pada situs resminya.',
+        tags: [],
+        url: 'https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/'
       }
     ];
 
@@ -1143,6 +1337,7 @@
       jenjang: 'Semua',
       wilayah: 'Semua',
       pendanaan: 'Semua',
+      kuartal: 'Semua',
       specialTags: [],
       favoritesOnly: false,
       bookmarks: JSON.parse(localStorage.getItem('scholarspace_bookmarks') || '[]'),
@@ -1195,7 +1390,7 @@
       // ESC key closes modals
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          ['detailModal', 'auditModal', 'ebookModal', 'trainingModal'].forEach(closeModal);
+          ['detailModal', 'auditModal', 'ebookModal', 'trainingModal', 'teamModal'].forEach(closeModal);
           closeAppLauncher();
         }
       });
@@ -1315,6 +1510,7 @@
       state.jenjang = 'Semua';
       state.wilayah = 'Semua';
       state.pendanaan = 'Semua';
+      state.kuartal = 'Semua';
       state.specialTags = [];
       state.favoritesOnly = false;
 
@@ -1324,6 +1520,7 @@
       document.getElementById('filterJenjang').value = 'Semua';
       document.getElementById('filterWilayah').value = 'Semua';
       document.getElementById('filterPendanaan').value = 'Semua';
+      document.getElementById('filterKuartal').value = 'Semua';
 
       if (shouldRender) renderResults();
     }
@@ -1332,6 +1529,7 @@
       state.jenjang = document.getElementById('filterJenjang').value;
       state.wilayah = document.getElementById('filterWilayah').value;
       state.pendanaan = document.getElementById('filterPendanaan').value;
+      state.kuartal = document.getElementById('filterKuartal').value;
 
       // Update chip active styles
       const ieltsChip = document.getElementById('chipTanpaIelts');
@@ -1350,6 +1548,7 @@
         state.jenjang !== 'Semua' ||
         state.wilayah !== 'Semua' ||
         state.pendanaan !== 'Semua' ||
+        state.kuartal !== 'Semua' ||
         state.specialTags.length > 0 ||
         state.favoritesOnly;
 
@@ -1379,6 +1578,10 @@
         }
         // Pendanaan check
         if (state.pendanaan !== 'Semua' && item.pendanaan !== state.pendanaan) {
+          return false;
+        }
+        // Kuartal check
+        if (state.kuartal !== 'Semua' && item.kuartal !== state.kuartal) {
           return false;
         }
         // Special tags check
@@ -1537,7 +1740,7 @@
     function copyCurrentScholarshipInfo() {
       const item = SCHOLARSHIPS.find((s) => s.id === state.activeModalId);
       if (!item) return;
-      const summary = `🎓 *${item.nama}* (${item.negara})\n• Penyelenggara: ${item.penyelenggara}\n• Jenjang: ${item.jenjang.join(', ')} (${item.pendanaan})\n• Jadwal: ${item.jadwal}\n• Situs Resmi: ${item.url}\n\n_Sumber: ScholarSpace (by Third Space)_`;
+      const summary = `🎓 *${item.nama}* (${item.negara})\n• Penyelenggara: ${item.penyelenggara}\n• Jenjang: ${item.jenjang.join(', ')} (${item.pendanaan})\n• Jadwal: ${item.jadwal}\n• Situs Resmi: ${item.url}\n\n_Sumber: ScholarSpace (by ThirdSpace.Project)_`;
       
       const textarea = document.createElement('textarea');
       textarea.value = summary;
@@ -1587,7 +1790,7 @@
     function handleTrainingInquiry(e) {
       e.preventDefault();
       closeModal('trainingModal');
-      showToast('✅ Permintaan terkirim! Tim Third Space akan segera menghubungi Anda.');
+      showToast('✅ Permintaan terkirim! Tim ThirdSpace.Project akan segera menghubungi Anda.');
     }
 
     // 10. MODAL & POPOVER HELPERS
