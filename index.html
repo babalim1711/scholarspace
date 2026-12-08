@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarSpace (by Third Space) — Cari 134 Beasiswa Dunia Gratis</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E3A8A',
+              700: '#1D4ED8',
+            },
+            emerald: {
+              600: '#059669',
+              50: '#ECFDF5',
+            },
+            amber: {
+              600: '#D97706',
+              50: '#FFFBEB',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    .search-pill-shadow {
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.08);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .search-pill-shadow:hover,
+    .search-pill-shadow:focus-within {
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+      border-color: #CBD5E1;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ========================================================= -->
+  <!-- 1. TOP NAVIGATION BAR (GOOGLE NEW TAB MINIMALIST STYLE)   -->
+  <!-- ========================================================= -->
+  <header id="mainHeader" class="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md transition-all duration-200 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Left Slot: Status Badge (Hero Mode) OR Docked Logo + Search (Results Mode) -->
+      <div class="flex items-center gap-4 flex-1 min-w-0">
+        <!-- Hero Left Badge -->
+        <div id="heroLeftBadge" class="hidden md:flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200/80 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          <span>Akses 100% Gratis • 134 Beasiswa Terverifikasi</span>
+        </div>
+
+        <!-- Docked Brand Logo (Hidden in Hero Mode, Visible in Results Mode) -->
+        <button id="dockedLogoBtn" onclick="switchToHeroMode()" class="hidden items-center gap-2 text-left shrink-0 group focus:outline-none">
+          <div class="w-8 h-8 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-sm tracking-tight group-hover:bg-navy-800 transition">
+            S<span class="text-emerald-400">.</span>
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <span class="font-extrabold text-base tracking-tight text-navy-900">Scholar<span class="text-navy-800">Space</span></span>
+            <span class="block text-[10px] font-medium text-slate-400 -mt-0.5">by Third Space</span>
+          </div>
+        </button>
+
+        <!-- Docked Search Pill (Hidden in Hero Mode, Visible in Results Mode) -->
+        <div id="dockedSearchWrapper" class="hidden flex-1 max-w-xl">
+          <div class="relative flex items-center w-full h-10 rounded-full border border-slate-200 bg-slate-50/70 focus-within:bg-white search-pill-shadow px-3.5">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="dockedSearchInput"
+              type="text"
+              placeholder="Cari beasiswa, negara, jenjang, atau syarat..."
+              class="w-full bg-transparent px-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none"
+            />
+            <button id="dockedClearBtn" onclick="clearSearch()" class="hidden text-slate-400 hover:text-slate-700 p-1 rounded-full" title="Hapus pencarian">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Slot: 4 Adjusted Menus + Favorites + 9-Dots App Launcher -->
+      <nav class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <!-- Menu 1: Cek Audit (11) -->
+        <button onclick="openModal('auditModal')" class="hidden lg:inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition">
+          <span>Cek Audit</span>
+          <span class="text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 px-1.5 py-0.2 rounded-full">11</span>
+        </button>
+
+        <!-- Menu 2: E-Book Gratis (ISBN) -->
+        <button onclick="openModal('ebookModal')" class="hidden md:inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition">
+          <span>E-Book Gratis (ISBN)</span>
+        </button>
+
+        <!-- Menu 3: Pelatihan & Pendampingan -->
+        <button onclick="openModal('trainingModal')" class="hidden xl:inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition">
+          <span>Pelatihan & Pendampingan</span>
+        </button>
+
+        <!-- Menu 4: Favorit Pill -->
+        <button onclick="openFavoritesView()" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-navy-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 px-3 py-1.5 rounded-full transition" title="Beasiswa Tersimpan">
+          <span class="text-amber-500 text-sm leading-none">★</span>
+          <span class="hidden sm:inline">Favorit</span>
+          <span id="favCountBadge" class="bg-navy-900 text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+
+        <!-- Menu 5: 9-Dots Google-style App Launcher ("Ekosistem Third Space") -->
+        <div class="relative">
+          <button
+            id="appLauncherBtn"
+            onclick="toggleAppLauncher(event)"
+            class="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-navy-900 transition focus:outline-none"
+            title="Ekosistem Third Space & Menu Lainnya"
+            aria-label="Ekosistem Third Space"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+            </svg>
+          </button>
+
+          <!-- Floating App Launcher Card -->
+          <div id="appLauncherPopover" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-200/90 p-4 z-50 animate-fade-up">
+            <!-- Mobile Quick Menu Links (Visible on smaller screens) -->
+            <div class="xl:hidden mb-3 pb-3 border-b border-slate-100">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">Menu ScholarSpace</p>
+              <div class="grid grid-cols-1 gap-1">
+                <button onclick="closeAppLauncher(); openModal('ebookModal')" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 text-left text-sm font-medium text-slate-700">
+                  <span>📘 Unduh E-Book Gratis (Ber-ISBN)</span>
+                  <span class="text-xs text-emerald-600 font-semibold">PDF</span>
+                </button>
+                <button onclick="closeAppLauncher(); openModal('auditModal')" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 text-left text-sm font-medium text-slate-700">
+                  <span>⚠️ Cek Audit Program Tutup / Non-WNI</span>
+                  <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">11</span>
+                </button>
+                <button onclick="closeAppLauncher(); openModal('trainingModal')" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 text-left text-sm font-medium text-slate-700">
+                  <span>🎓 Pelatihan Guru & Pendampingan</span>
+                  <span class="text-xs text-slate-400">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Third Space Ecosystem Apps -->
+            <div class="flex items-center justify-between px-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ekosistem Third Space</span>
+              <span class="text-[11px] font-semibold text-navy-800 bg-blue-50 px-2 py-0.5 rounded-full">thirdspace.id</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <!-- App 1: ScholarSpace (Active) -->
+              <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <div class="w-9 h-9 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-sm">S.</div>
+                  <span class="text-[10px] font-bold uppercase bg-emerald-600 text-white px-2 py-0.5 rounded-full">Aktif</span>
+                </div>
+                <div class="mt-1">
+                  <p class="text-sm font-bold text-navy-900 leading-tight">ScholarSpace</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Direktori 134 Beasiswa Dunia</p>
+                </div>
+              </div>
+
+              <!-- App 2: TSCI -->
+              <button onclick="showToast('TSCI akan terhubung otomatis di bawah tsci.thirdspace.id')" class="p-3 rounded-2xl hover:bg-slate-50 border border-slate-100 text-left flex flex-col gap-1.5 transition">
+                <div class="flex items-center justify-between">
+                  <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">TSCI</div>
+                  <span class="text-[10px] font-medium text-slate-400">Subdomain</span>
+                </div>
+                <div class="mt-1">
+                  <p class="text-sm font-bold text-slate-800 leading-tight">TSCI</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Riset & Kolaborasi Ilmiah</p>
+                </div>
+              </button>
+
+              <!-- App 3: Design Thinking -->
+              <button onclick="showToast('Design Thinking akan terhubung di designthinking.thirdspace.id')" class="p-3 rounded-2xl hover:bg-slate-50 border border-slate-100 text-left flex flex-col gap-1.5 transition">
+                <div class="flex items-center justify-between">
+                  <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">DT</div>
+                  <span class="text-[10px] font-medium text-slate-400">Subdomain</span>
+                </div>
+                <div class="mt-1">
+                  <p class="text-sm font-bold text-slate-800 leading-tight">Design Thinking</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Inovasi & Pemecahan Masalah</p>
+                </div>
+              </button>
+
+              <!-- App 4: Eco-Sasi Management -->
+              <button onclick="showToast('Eco-Sasi Management akan terhubung di ecosasi.thirdspace.id')" class="p-3 rounded-2xl hover:bg-slate-50 border border-slate-100 text-left flex flex-col gap-1.5 transition">
+                <div class="flex items-center justify-between">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">ECO</div>
+                  <span class="text-[10px] font-medium text-slate-400">Subdomain</span>
+                </div>
+                <div class="mt-1">
+                  <p class="text-sm font-bold text-slate-800 leading-tight">Eco-Sasi</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Manajemen Ekologi Berkelanjutan</p>
+                </div>
+              </button>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-100 text-center">
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Seluruh modul siap disatukan di bawah domain induk <strong class="text-navy-900">thirdspace.id</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 2. DOMINANT CENTERPIECE — GOOGLE NEW TAB SEARCH HERO      -->
+  <!-- ========================================================= -->
+  <main id="heroView" class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 pb-16 pt-4 transition-all duration-300">
+    <div class="w-full max-w-[680px] flex flex-col items-center text-center -mt-6 sm:-mt-10">
+      
+      <!-- Brand Wordmark (Google-Inspired Clean Typographic Logo) -->
+      <div class="mb-7 select-none">
+        <div class="inline-flex items-center justify-center gap-2.5 mb-1.5">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">
+            S<span class="text-emerald-400">.</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight text-navy-900 leading-none">
+            Scholar<span class="text-navy-800">Space</span>
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold tracking-wide text-slate-500">
+          by <span class="text-navy-900 font-bold">Third Space</span> • Mesin Pencari Beasiswa Dunia untuk Pelajar Indonesia
+        </p>
+      </div>
+
+      <!-- Dominant Pill Search Input (max-width: 680px, height: 56px) -->
+      <div class="w-full max-w-[680px] relative">
+        <div class="flex items-center w-full h-14 rounded-full border border-slate-200 bg-white search-pill-shadow px-5">
+          <!-- Magnifying Glass Icon -->
+          <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          
+          <input
+            id="heroSearchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Cari beasiswa, negara, jenjang (S1/S2/S3), atau syarat (mis. Tanpa IELTS, Tanpa LoA)..."
+            class="w-full h-full bg-transparent px-3.5 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none"
+          />
+
+          <!-- Clear Button -->
+          <button
+            id="heroClearBtn"
+            onclick="clearHeroInput()"
+            class="hidden text-slate-400 hover:text-slate-700 p-1.5 rounded-full transition"
+            title="Hapus teks"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Google-Style Action Buttons -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button
+          onclick="triggerSearchFromHero()"
+          class="h-10 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition active:scale-[0.99]"
+        >
+          Cari Beasiswa
+        </button>
+        <button
+          onclick="showAllScholarships()"
+          class="h-10 px-5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-sm font-semibold border border-slate-200/60 transition active:scale-[0.99]"
+        >
+          Lihat Semua 134 Program
+        </button>
+      </div>
+
+      <!-- 8 Google New Tab–Style Quick Shortcut Circles / Chips -->
+      <div class="mt-9 w-full max-w-[640px]">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3.5">Pintasan Pencarian Cepat</p>
+        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-3">
+          
+          <!-- 1. Beasiswa S1 -->
+          <button onclick="applyQuickShortcut({ jenjang: 'S1' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-navy-800 flex items-center justify-center font-extrabold text-sm border border-blue-100 transition">
+              S1
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Beasiswa S1</span>
+          </button>
+
+          <!-- 2. Beasiswa S2 -->
+          <button onclick="applyQuickShortcut({ jenjang: 'S2' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-indigo-50 group-hover:bg-indigo-100 text-indigo-800 flex items-center justify-center font-extrabold text-sm border border-indigo-100 transition">
+              S2
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Beasiswa S2</span>
+          </button>
+
+          <!-- 3. Beasiswa S3 / Riset -->
+          <button onclick="applyQuickShortcut({ jenjang: 'S3' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-purple-50 group-hover:bg-purple-100 text-purple-800 flex items-center justify-center font-extrabold text-sm border border-purple-100 transition">
+              S3
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">S3 & Riset</span>
+          </button>
+
+          <!-- 4. Fully Funded -->
+          <button onclick="applyQuickShortcut({ pendanaan: 'Fully Funded' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-emerald-50 group-hover:bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg border border-emerald-100 transition">
+              💎
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Fully Funded</span>
+          </button>
+
+          <!-- 5. Tanpa IELTS -->
+          <button onclick="applyQuickShortcut({ tag: 'Tanpa IELTS' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-amber-50 group-hover:bg-amber-100 text-amber-700 flex items-center justify-center text-lg border border-amber-100 transition">
+              🗣️
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Tanpa IELTS</span>
+          </button>
+
+          <!-- 6. Tanpa LoA Awal -->
+          <button onclick="applyQuickShortcut({ tag: 'Tanpa LoA Awal' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-teal-50 group-hover:bg-teal-100 text-teal-700 flex items-center justify-center text-lg border border-teal-100 transition">
+              📄
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Tanpa LoA Awal</span>
+          </button>
+
+          <!-- 7. Benua Asia & Eropa -->
+          <button onclick="applyQuickShortcut({ regionGroup: 'AsiaEropa' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-sky-50 group-hover:bg-sky-100 text-sky-700 flex items-center justify-center text-lg border border-sky-100 transition">
+              🌍
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Asia & Eropa</span>
+          </button>
+
+          <!-- 8. Beasiswa RI (LPDP dll) -->
+          <button onclick="applyQuickShortcut({ wilayah: 'Nasional RI' })" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-slate-50 transition">
+            <div class="w-12 h-12 rounded-full bg-rose-50 group-hover:bg-rose-100 text-rose-700 flex items-center justify-center text-lg border border-rose-100 transition">
+              🇮🇩
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 group-hover:text-navy-900 leading-tight line-clamp-2">Beasiswa RI</span>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 3. SEAMLESS SEARCH RESULTS VIEW (DOCKED GOOGLE STYLE)      -->
+  <!-- ========================================================= -->
+  <section id="resultsView" class="hidden flex-1 bg-slate-50/60 pb-16">
+    <!-- Horizontal Multi-Filter Strip -->
+    <div class="bg-white border-b border-slate-200/80 sticky top-16 z-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        
+        <!-- Filter Controls -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 w-full lg:w-auto">
+          <!-- Back to Hero Home Button -->
+          <button
+            onclick="switchToHeroMode()"
+            class="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl transition"
+          >
+            <span>←</span>
+            <span>Beranda</span>
+          </button>
+
+          <div class="h-5 w-px bg-slate-200 shrink-0"></div>
+
+          <!-- Filter: Jenjang -->
+          <select id="filterJenjang" onchange="renderResults()" class="shrink-0 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-navy-800">
+            <option value="Semua">Jenjang: Semua</option>
+            <option value="S1">Jenjang: S1</option>
+            <option value="S2">Jenjang: S2</option>
+            <option value="S3">Jenjang: S3</option>
+            <option value="Riset">Jenjang: Riset / Postdoc</option>
+          </select>
+
+          <!-- Filter: Wilayah -->
+          <select id="filterWilayah" onchange="renderResults()" class="shrink-0 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-navy-800">
+            <option value="Semua">Wilayah: Semua</option>
+            <option value="Asia">Asia (33)</option>
+            <option value="Eropa">Eropa (64)</option>
+            <option value="AsiaEropa">Asia & Eropa (97)</option>
+            <option value="Amerika">Amerika (15)</option>
+            <option value="Australia & Oseania">Australia & Oseania (3)</option>
+            <option value="Timur Tengah">Timur Tengah & Afrika Utara (7)</option>
+            <option value="Global">Program Global (6)</option>
+            <option value="Nasional RI">Nasional RI (6)</option>
+          </select>
+
+          <!-- Filter: Pendanaan -->
+          <select id="filterPendanaan" onchange="renderResults()" class="shrink-0 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-navy-800">
+            <option value="Semua">Pendanaan: Semua</option>
+            <option value="Fully Funded">Fully Funded</option>
+            <option value="Partial">Partial</option>
+          </select>
+
+          <!-- Filter Chips: Syarat Khusus -->
+          <button
+            id="chipTanpaIelts"
+            onclick="toggleSpecialTag('Tanpa IELTS')"
+            class="shrink-0 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition"
+          >
+            Tanpa IELTS
+          </button>
+
+          <button
+            id="chipTanpaLoa"
+            onclick="toggleSpecialTag('Tanpa LoA Awal')"
+            class="shrink-0 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition"
+          >
+            Tanpa LoA Awal
+          </button>
+
+          <button
+            id="chipFavoritesOnly"
+            onclick="toggleFavoritesFilter()"
+            class="shrink-0 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition"
+          >
+            ★ Favorit Saya
+          </button>
+        </div>
+
+        <!-- Reset Filter -->
+        <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 shrink-0">
+          Reset Filter
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Meta Bar & Grid Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <p id="resultsCountText" class="text-sm font-semibold text-slate-700">
+            Menampilkan 16 program unggulan terverifikasi
+          </p>
+          <p class="text-xs text-slate-400">
+            Prototipe interaktif menampilkan 16 sampel terverifikasi dari total 134 program aktif di database ScholarSpace.
+          </p>
+        </div>
+        <button onclick="openModal('ebookModal')" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-xl transition">
+          <span>📘 Unduh E-Book Lengkap 134 Beasiswa (PDF)</span>
+        </button>
+      </div>
+
+      <!-- 3-Column Responsive Grid -->
+      <div id="scholarshipGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Cards rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyResultsState" class="hidden bg-white rounded-3xl border border-slate-200/80 p-10 text-center max-w-lg mx-auto my-8">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
+          🔍
+        </div>
+        <h3 class="text-base font-bold text-slate-800">Beasiswa tidak ditemukan</h3>
+        <p class="text-sm text-slate-500 mt-1">
+          Coba gunakan kata kunci lain (misalnya "Jepang", "S2", "LPDP", atau "Tanpa IELTS") atau atur ulang filter yang aktif.
+        </p>
+        <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+          Tampilkan Semua Program
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. MINIMAL ANCHORED FOOTER                                -->
+  <!-- ========================================================= -->
+  <footer class="w-full border-t border-slate-200/70 bg-slate-50/80 text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p>
+        Bagian dari <strong class="text-slate-700 font-semibold">Ekosistem Third Space</strong> • Data Audit Desember 2026 • Akses Terbuka Gratis (Rp0)
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+        <button onclick="openModal('ebookModal')" class="hover:text-navy-900 transition">E-Book Ber-ISBN</button>
+        <button onclick="openModal('auditModal')" class="hover:text-navy-900 transition">Daftar Audit (11)</button>
+        <button onclick="openModal('trainingModal')" class="hover:text-navy-900 transition">Pelatihan & Kemitraan</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 5. MODALS & DRAWERS                                       -->
+  <!-- ========================================================= -->
+
+  <!-- MODAL A: SCHOLARSHIP DETAIL MODAL -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up my-auto" onclick="event.stopPropagation()">
+      <!-- Modal Top Header -->
+      <div class="px-5 sm:px-7 py-5 bg-slate-50 border-b border-slate-200/80 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalCountryBadge" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-1 rounded-full">
+              🇯🇵 Jepang • Asia
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+              ✓ Terbuka untuk WNI
+            </span>
+          </div>
+          <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-navy-900 leading-snug">
+            Nama Beasiswa
+          </h2>
+          <p id="modalOrganizer" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Penyelenggara
+          </p>
+        </div>
+        <button onclick="closeModal('detailModal')" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center shrink-0 transition" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="px-5 sm:px-7 py-5 max-h-[68vh] overflow-y-auto space-y-5 text-sm">
+        <!-- Badges Row -->
+        <div id="modalBadgesRow" class="flex flex-wrap gap-2"></div>
+
+        <!-- Jadwal Buka-Tutup Highlight -->
+        <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100 flex items-start gap-3">
+          <span class="text-lg">🗓️</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-navy-800">Estimasi Jadwal Buka – Tutup</p>
+            <p id="modalSchedule" class="text-sm font-semibold text-slate-800 mt-0.5">-</p>
+          </div>
+        </div>
+
+        <!-- Cakupan Biaya -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Cakupan Biaya</h3>
+          <p id="modalCoverage" class="text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100"></p>
+        </div>
+
+        <!-- Syarat Umum -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Syarat Umum</h3>
+          <p id="modalGeneralReq" class="text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Persyaratan Khusus -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1.5">Persyaratan Khusus (Esai, LoA/LoI, Rekomendasi, Wawancara)</h3>
+          <div id="modalSpecialReq" class="text-slate-700 leading-relaxed bg-amber-50/60 p-3.5 rounded-2xl border border-amber-200/70"></div>
+        </div>
+
+        <!-- Tips Singkat ScholarSpace -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">💡 Tips Singkat ScholarSpace</p>
+          <p id="modalTips" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+      </div>
+
+      <!-- Modal Action Footer -->
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="modalBookmarkBtn" onclick="toggleCurrentModalBookmark()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+            <span id="modalBookmarkIcon">☆</span>
+            <span id="modalBookmarkLabel">Simpan Favorit</span>
+          </button>
+          <button onclick="copyCurrentScholarshipInfo()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+            <span>📋 Salin Info</span>
+          </button>
+        </div>
+
+        <a id="modalOfficialLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          <span>Kunjungi Situs Resmi</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL B: AUDIT STATUS & PERINGATAN (11 PROGRAM) -->
+  <div id="auditModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'auditModal')">
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up my-auto" onclick="event.stopPropagation()">
+      <div class="px-6 py-5 bg-amber-50/80 border-b border-amber-200/70 flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-1.5">
+            Perlindungan Pelamar Indonesia
+          </span>
+          <h2 class="text-xl font-extrabold text-slate-900">Audit Status: 11 Program Non-Aktif & Non-WNI</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Daftar program populer yang telah diaudit tim ScholarSpace agar pelajar Indonesia tidak terjebak tautan kedaluwarsa atau informasi hoaks.
+          </p>
+        </div>
+        <button onclick="closeModal('auditModal')" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <div id="auditListContainer" class="p-6 max-h-[65vh] overflow-y-auto space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL C: E-BOOK GRATIS (BER-ISBN) SOFT-GATE -->
+  <div id="ebookModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'ebookModal')">
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up my-auto" onclick="event.stopPropagation()">
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Book Preview -->
+        <div class="md:col-span-5 bg-navy-900 text-white p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-full">
+              Open Access • Edisi Gratis
+            </span>
+            <div class="mt-5 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
+              <p class="text-[10px] uppercase tracking-widest text-blue-200 font-semibold">Panduan Resmi Ber-ISBN</p>
+              <h3 class="text-lg font-extrabold leading-snug mt-1">ScholarSpace: Direktori 134 Beasiswa Dunia untuk Pelajar Indonesia</h3>
+              <p class="text-xs text-slate-300 mt-2">Dilengkapi QR Code aktif tiap tautan, bedah syarat khusus, dan peta jalan H-6 bulan.</p>
+              <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-blue-200">
+                <span>Bab 1–7 Lengkap</span>
+                <span>Format PDF Offline</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-6 leading-relaxed">
+            Bebas disebarluaskan ke sekolah, guru BK, dan komunitas pelajar. Dilarang keras diperjualbelikan.
+          </p>
+        </div>
+
+        <!-- Right 30-Second Soft-Gate Form -->
+        <div class="md:col-span-7 p-6">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy-900">Unduh E-Book Gratis (30 Detik)</h3>
+              <p class="text-xs text-slate-500">Isi data singkat untuk membuka tautan unduhan PDF langsung.</p>
+            </div>
+            <button onclick="closeModal('ebookModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center shrink-0">✕</button>
+          </div>
+
+          <form id="ebookDownloadForm" onsubmit="handleEbookSubmit(event)" class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+              <input type="text" required placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-800" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Peran Saat Ini *</label>
+                <select required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-navy-800">
+                  <option value="Siswa">Siswa (SMA/MA/SMK)</option>
+                  <option value="Mahasiswa">Mahasiswa</option>
+                  <option value="Guru">Guru BK / Pendidik</option>
+                  <option value="Umum">Umum / Orang Tua</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Jenjang Incaran *</label>
+                <select required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-navy-800">
+                  <option value="S1">Sarjana (S1)</option>
+                  <option value="S2">Magister (S2)</option>
+                  <option value="S3">Doktor (S3) / Riset</option>
+                  <option value="Semua">Semua Jenjang (Referensi Sekolah)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Asal Sekolah / Kampus / Kota *</label>
+              <input type="text" required placeholder="Contoh: SMAN 1 Yogyakarta / Universitas Brawijaya" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-800" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Email atau Nomor WhatsApp *</label>
+              <input type="text" required placeholder="Contoh: raka@email.com / 0812xxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-800" />
+            </div>
+
+            <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+              <input type="checkbox" required class="mt-0.5 rounded border-slate-300 text-navy-900 focus:ring-navy-800" />
+              <span class="text-[11px] text-slate-500 leading-relaxed">
+                Saya menyetujui ketentuan privasi (UU PDP) dan bersedia menerima pembaruan jadwal beasiswa serta edisi revisi e-book dari Third Space.
+              </span>
+            </label>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+              🔓 Buka & Unduh File PDF Gratis
+            </button>
+          </form>
+
+          <!-- Unlocked Download Success Box -->
+          <div id="ebookUnlockedBox" class="hidden text-center py-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto">✅</div>
+            <h4 class="text-base font-extrabold text-navy-900">Terima Kasih! Akses PDF Terbuka</h4>
+            <p class="text-xs text-slate-500 max-w-sm mx-auto">
+              Data Anda tercatat. File e-book ber-ISBN siap diunduh dan dibagikan gratis ke teman atau sekolah Anda.
+            </p>
+            <button onclick="showToast('Simulasi unduhan: ScholarSpace_134_Beasiswa_ISBN.pdf dimulai')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition">
+              <span>📥 Unduh PDF Sekarang (11.4 MB)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL D: PELATIHAN & PENDAMPINGAN -->
+  <div id="trainingModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'trainingModal')">
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up my-auto" onclick="event.stopPropagation()">
+      <div class="px-6 py-5 bg-slate-50 border-b border-slate-200/80 flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-navy-800 bg-blue-50 px-2.5 py-0.5 rounded-full">Program Ekosistem Third Space</span>
+          <h2 class="text-xl font-extrabold text-navy-900 mt-1">Pelatihan Guru & Pendampingan Beasiswa</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Mendukung keberlanjutan akses pendidikan gratis bagi sekolah dan pelajar Indonesia.</p>
+        </div>
+        <button onclick="closeModal('trainingModal')" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <div class="p-6 max-h-[68vh] overflow-y-auto space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Jalur B2B Sekolah -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Jalur Sekolah & Institusi (B2B)</span>
+              <h3 class="text-base font-extrabold text-navy-900 mt-3">Workshop Guru BK & In-House Sekolah</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slate-600">
+                <li>• Pemetaan potensi studi lanjut & strategi baca syarat global</li>
+                <li>• Pelatihan penulisan Surat Rekomendasi akademik standar internasional</li>
+                <li>• Bootcamp persiapan beasiswa khusus siswa kelas 12 / mahasiswa</li>
+              </ul>
+            </div>
+            <button onclick="selectTrainingInquiry('Proposal Pelatihan Guru / Sekolah (B2B)')" class="mt-4 w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+              Ajukan Proposal ke Sekolah Kami
+            </button>
+          </div>
+
+          <!-- Jalur B2C Pelajar -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Jalur Pelajar & Mahasiswa (B2C)</span>
+              <h3 class="text-base font-extrabold text-navy-900 mt-3">Kelas Bedah Esai & Mock Interview</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slate-600">
+                <li>• Bedah Personal Statement, Study Plan, & strategi kontak profesor (LoA)</li>
+                <li>• Simulasi wawancara (Mock Interview) metode STAR bersama mentor</li>
+                <li>• Review CV akademik & checklist dokumen H-6 bulan</li>
+              </ul>
+            </div>
+            <button onclick="selectTrainingInquiry('Pendaftaran Kelas Pendampingan (B2C)')" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              Daftar Kelas Terdekat
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Inquiry Form -->
+        <form onsubmit="handleTrainingInquiry(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <p class="text-xs font-bold text-navy-900">Formulir Permintaan Kemitraan / Pendaftaran Cepat</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <input id="inquiryProgramInput" type="text" required value="Proposal Pelatihan Guru / Sekolah (B2B)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700" />
+            <input type="text" required placeholder="Nama & Asal Sekolah/Kampus" class="px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+            <input type="text" required placeholder="No. WhatsApp / Email Aktif" class="px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition">
+              Kirim Permintaan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl border border-white/10 animate-fade-up">
+    Notifikasi
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 6. JAVASCRIPT DATA & INTERACTIVE ENGINE                   -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. VERIFIED DATASET: 16 FLAGSHIP SCHOLARSHIPS FROM SCHOLARSPACE
+    const SCHOLARSHIPS = [
+      {
+        id: 'mext-jp',
+        nama: 'MEXT (Monbukagakusho)',
+        penyelenggara: 'Pemerintah Jepang (MEXT)',
+        negara: 'Jepang',
+        bendera: '🇯🇵',
+        wilayah: 'Asia',
+        jenjang: ['S1', 'S2', 'S3', 'Riset'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka April – Mei (Jalur Kedutaan / G-to-G)',
+        cakupan: 'Biaya kuliah 100%, tunjangan hidup bulanan ¥117.000–¥145.000, tiket pesawat PP Indonesia–Jepang, serta pembebasan biaya visa.',
+        syaratUmum: 'WNI; usia maks. 24 tahun (S1) atau 34 tahun (S2/S3); IPK/nilai rapor memadai; sehat jasmani dan rohani.',
+        syaratKhusus: 'Tanpa LoA awal untuk jalur Kedutaan; ujian tulis akademik (Matematika/Bahasa Inggris/Jepang); rencana riset (Field of Study & Research Program Plan) bagi pelamar S2/S3; wawancara di Kedubes/Konsulat Jepang.',
+        tips: 'Pelamar S2/S3 tidak wajib punya sertifikat IELTS/TOEFL resmi jika mampu membuktikan kemahiran bahasa Inggris via tes tulis MEXT atau surat pengantar kampus.',
+        tags: ['Tanpa IELTS', 'Tanpa LoA Awal'],
+        url: 'https://www.id.emb-japan.go.jp/sch.html'
+      },
+      {
+        id: 'ytb-tr',
+        nama: 'Türkiye Bursları (YTB)',
+        penyelenggara: 'Pemerintah Republik Turki',
+        negara: 'Turki',
+        bendera: '🇹🇷',
+        wilayah: 'Eropa',
+        jenjang: ['S1', 'S2', 'S3', 'Riset'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka 10 Januari – 20 Februari setiap tahun',
+        cakupan: 'Biaya kuliah penuh, asrama gratis, tunjangan hidup bulanan, tiket pesawat PP awal & akhir studi, asuransi kesehatan, serta kursus bahasa Turki 1 tahun.',
+        syaratUmum: 'Nilai akademik min. 70% (S1), 75% (S2/S3), dan 90% (Kedokteran/Farmasi). Batas usia maks. 21 tahun (S1), 30 tahun (S2), 35 tahun (S3).',
+        syaratKhusus: 'Tanpa LoA awal (penempatan kampus terintegrasi di portal YTB); Letter of Intent (esai motivasi terstruktur); min. 2 surat rekomendasi; wawancara panel YTB.',
+        tips: 'Sangat ramah pemula karena tidak wajib IELTS/TOEFL bila memilih program berbahasa pengantar Turki (disediakan kelas persiapan bahasa Turki gratis 1 tahun).',
+        tags: ['Tanpa IELTS', 'Tanpa LoA Awal'],
+        url: 'https://www.turkiyeburslari.gov.tr'
+      },
+      {
+        id: 'aas-au',
+        nama: 'Australia Awards Scholarship (AAS)',
+        penyelenggara: 'Pemerintah Australia (DFAT)',
+        negara: 'Australia',
+        bendera: '🇦🇺',
+        wilayah: 'Australia & Oseania',
+        jenjang: ['S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka Februari – April (Siklus tahunan)',
+        cakupan: 'Biaya kuliah penuh, tiket pesawat PP, tunjangan penempatan, tunjangan hidup dua mingguan, asuransi OSHC, serta pelatihan bahasa prakeberangkatan (PDT/EAP) di Indonesia.',
+        syaratUmum: 'WNI melamar dari Indonesia; IPK min. 2,9 (atau 2,75 untuk Equity Target Group / 15 provinsi afirmasi); IELTS min. 6.0 (ETG/PNS) atau 6.5 (umum).',
+        syaratKhusus: 'Tanpa LoA awal; 4 esai aplikasi terkait kontribusi pembangunan Indonesia; minimal 2 referee reports; wawancara seleksi; ikatan pulang ke Indonesia minimal 2 tahun.',
+        tips: 'Manfaatkan jalur Equity Target Group (ETG) bagi pelamar dari 15 provinsi prioritas atau penyandang disabilitas karena ambang IPK dan bahasa Inggrisnya lebih inklusif.',
+        tags: ['Tanpa LoA Awal'],
+        url: 'https://www.australiaawardsindonesia.org'
+      },
+      {
+        id: 'lpdp-ri',
+        nama: 'Beasiswa LPDP',
+        penyelenggara: 'Kementerian Keuangan RI',
+        negara: 'Indonesia',
+        bendera: '🇮🇩',
+        wilayah: 'Nasional RI',
+        jenjang: ['S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka 2 Tahap per Tahun (Tahap 1: Jan–Feb, Tahap 2: Jun–Jul)',
+        cakupan: 'Dana pendidikan (SPP, pendaftaran, tunjangan buku, penelitian tesis/disertasi, seminar internasional) dan dana pendukung (transportasi, visa, asuransi, biaya hidup bulanan).',
+        syaratUmum: 'WNI; IPK min. 3,00 (S2) atau 3,25 (S3); batas usia maks. 35 tahun (S2) dan 40 tahun (S3) untuk jalur reguler; sertifikat bahasa Inggris resmi (IELTS/TOEFL iBT/PTE).',
+        syaratKhusus: 'Esai komitmen kembali ke Indonesia dan rencana kontribusi; proposal penelitian (wajib S3); Tes Bakat Skolastik (jika belum punya LoA Unconditional); wawancara substansi.',
+        tips: 'Jika sudah memegang LoA Unconditional dari kampus tujuan yang masuk daftar LPDP, peserta dapat langsung melompati tahap Tes Bakat Skolastik menuju seleksi substansi.',
+        tags: [],
+        url: 'https://lpdp.kemenkeu.go.id'
+      },
+      {
+        id: 'chevening-uk',
+        nama: 'Chevening Scholarship',
+        penyelenggara: 'Pemerintah Inggris (FCDO)',
+        negara: 'Inggris',
+        bendera: '🇬🇧',
+        wilayah: 'Eropa',
+        jenjang: ['S2'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka Agustus – November setiap tahun',
+        cakupan: 'Biaya kuliah penuh (1 tahun program Master), tunjangan hidup bulanan, tiket pesawat PP kelas ekonomi, tunjangan kedatangan, serta biaya visa Inggris.',
+        syaratUmum: 'WNI; memiliki gelar sarjana (S1); memiliki pengalaman kerja minimal 2 tahun (setara 2.800 jam kerja penuh waktu/paruh waktu/magang profesional); tanpa batas usia atas.',
+        syaratKhusus: 'Tanpa LoA saat mendaftar beasiswa (wajib memilih 3 program Master di kampus Inggris); 4 esai kepemimpinan & jejaring; 2 surat referensi; wawancara di Kedubes Inggris.',
+        tips: 'Chevening tidak memiliki batas usia maksimal. Fokuskan 4 esai pada bukti nyata kepemimpinan (leadership) dan kemampuan membangun jejaring profesional.',
+        tags: ['Tanpa LoA Awal'],
+        url: 'https://www.chevening.org/scholarship/indonesia/'
+      },
+      {
+        id: 'daad-epos-de',
+        nama: 'DAAD EPOS Scholarship',
+        penyelenggara: 'DAAD (Pemerintah Jerman)',
+        negara: 'Jerman',
+        bendera: '🇩🇪',
+        wilayah: 'Eropa',
+        jenjang: ['S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka Agustus – Oktober (bervariasi tiap program studi)',
+        cakupan: 'Tunjangan bulanan €992 (S2) atau €1.300 (S3), pembebasan biaya kuliah, asuransi kesehatan, subsidi tiket perjalanan, serta kursus bahasa Jerman.',
+        syaratUmum: 'Lulusan S1 dengan IPK baik; memiliki pengalaman kerja relevan minimal 2 tahun setelah lulus S1; skor IELTS min. 6.0 / TOEFL iBT 80.',
+        syaratKhusus: 'Pendaftaran dilakukan langsung ke program studi EPOS di universitas Jerman; Letter of Motivation terkait pembangunan berkelanjutan; CV format Europass; surat rekomendasi atasan kerja.',
+        tips: 'Pastikan jurusan yang dipilih masuk dalam daftar resmi program pascasarjana EPOS DAAD dan perhatikan tenggat spesifik masing-masing universitas.',
+        tags: [],
+        url: 'https://www.daad.de/en/'
+      },
+      {
+        id: 'emjm-eu',
+        nama: 'Erasmus Mundus Joint Masters (EMJM)',
+        penyelenggara: 'Komisi Eropa (Uni Eropa)',
+        negara: 'Uni Eropa (Multi-Negara)',
+        bendera: '🇪🇺',
+        wilayah: 'Eropa',
+        jenjang: ['S2'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka Oktober – Januari setiap tahun',
+        cakupan: 'Biaya kuliah penuh di 2–4 universitas berbeda di Eropa, tunjangan bulanan €1.400 per bulan (mencakup biaya hidup, perjalanan, dan akomodasi), serta asuransi kesehatan.',
+        syaratUmum: 'Terbuka untuk WNI; lulusan S1 atau mahasiswa tingkat akhir yang akan lulus sebelum perkuliahan dimulai; bukti kemahiran bahasa Inggris (IELTS/TOEFL).',
+        syaratKhusus: 'Tanpa LoA terpisah (mendaftar langsung ke konsorsium EMJM pilihan, maks. 3 program); Motivation Letter spesifik konsorsium; 2 surat rekomendasi; wawancara daring.',
+        tips: 'Dengan satu beasiswa EMJM, mahasiswa berkesempatan kuliah dan memperoleh gelar ganda/bersama (Joint/Double Degree) dari minimal 2 negara Eropa berbeda.',
+        tags: ['Tanpa LoA Awal'],
+        url: 'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en'
+      },
+      {
+        id: 'fulbright-us',
+        nama: 'Fulbright Scholarship (AMINEF)',
+        penyelenggara: 'Pemerintah AS & AMINEF',
+        negara: 'Amerika Serikat',
+        bendera: '🇺🇸',
+        wilayah: 'Amerika',
+        jenjang: ['S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Tenggat pendaftaran sekitar 15 Februari setiap tahun',
+        cakupan: 'Biaya kuliah penuh, tunjangan hidup bulanan, tiket pesawat PP, asuransi kesehatan dan kecelakaan, serta dukungan pengurusan visa J-1.',
+        syaratUmum: 'WNI; IPK min. 3,00; skor TOEFL ITP min. 550 / IELTS 6.5 (S2) atau TOEFL ITP 575 / IELTS 7.0 (S3); kualitas kepemimpinan dan komitmen pengabdian.',
+        syaratKhusus: 'Tanpa LoA awal (penempatan kampus dibantu oleh IIE/AMINEF setelah lolos); Study Objective & Personal Statement; 2 surat referensi; wawancara panel di AMINEF.',
+        tips: 'Fulbright menerima skor TOEFL ITP resmi untuk tahap seleksi awal di Indonesia, sehingga lebih hemat biaya bagi pelamar yang belum mengambil IELTS/TOEFL iBT.',
+        tags: ['Tanpa LoA Awal'],
+        url: 'https://www.aminef.or.id'
+      },
+      {
+        id: 'gks-kr',
+        nama: 'Global Korea Scholarship (GKS – NIIED)',
+        penyelenggara: 'Pemerintah Korea Selatan (NIIED)',
+        negara: 'Korea Selatan',
+        bendera: '🇰🇷',
+        wilayah: 'Asia',
+        jenjang: ['S1', 'S2', 'S3', 'Riset'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Jalur S1: September–Oktober | Jalur S2/S3: Februari–Maret',
+        cakupan: 'Biaya kuliah penuh, kursus bahasa Korea intensif 1 tahun, tunjangan hidup bulanan, tiket pesawat PP, tunjangan kedatangan, asuransi kesehatan, dan hibah riset.',
+        syaratUmum: 'WNI; IPK min. 2,64 dari 4,00 (atau masuk peringkat 20% teratas); usia di bawah 25 tahun (S1) atau di bawah 40 tahun (S2/S3).',
+        syaratKhusus: 'Tanpa LoA awal untuk jalur Kedutaan; Personal Statement & Study Plan; 1–2 surat rekomendasi tersegel; wawancara Kedubes Korea atau universitas tujuan.',
+        tips: 'Tidak wajib memiliki sertifikat TOPIK maupun IELTS saat mendaftar, namun memiliki skor salah satunya akan memberikan poin tambahan yang signifikan.',
+        tags: ['Tanpa IELTS', 'Tanpa LoA Awal'],
+        url: 'https://www.studyinkorea.go.kr'
+      },
+      {
+        id: 'stipendium-hu',
+        nama: 'Stipendium Hungaricum',
+        penyelenggara: 'Pemerintah Hungaria & Kemdiktisaintek RI',
+        negara: 'Hungaria',
+        bendera: '🇭🇺',
+        wilayah: 'Eropa',
+        jenjang: ['S1', 'S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka November – 15 Januari setiap tahun',
+        cakupan: 'Bebas biaya kuliah 100%, tunjangan hidup bulanan, kontribusi akomodasi asrama, serta layanan asuransi kesehatan selama studi di Hungaria.',
+        syaratUmum: 'WNI; memenuhi syarat akademik program studi yang dipilih di universitas mitra Hungaria (seperti University of Debrecen, ELTE, BME).',
+        syaratKhusus: 'Tanpa LoA awal (mendaftar lewat portal Tempus Public Foundation & jalur nominasi RI); Motivation Letter; sertifikat medis kesehatan; ujian masuk/wawancara daring kampus.',
+        tips: 'Memiliki tingkat keberterimaan yang sangat baik bagi pelajar Indonesia karena adanya kuota bilateral khusus antara Pemerintah Hungaria dan Indonesia.',
+        tags: ['Tanpa LoA Awal'],
+        url: 'https://stipendiumhungaricum.hu'
+      },
+      {
+        id: 'kaust-sa',
+        nama: 'KAUST Fellowship',
+        penyelenggara: 'King Abdullah University of Science & Technology',
+        negara: 'Arab Saudi',
+        bendera: '🇸🇦',
+        wilayah: 'Timur Tengah',
+        jenjang: ['S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka sepanjang tahun dalam beberapa gelombang (Agustus – Januari)',
+        cakupan: 'Biaya kuliah 100%, tunjangan hidup tahunan sangat kompetitif ($20.000–$30.000/tahun), akomodasi modern di dalam kampus gratis, asuransi kesehatan, dan biaya relokasi.',
+        syaratUmum: 'Terbuka untuk seluruh WNI di bidang STEM (Sains, Teknologi, Teknik, Matematika); IPK kompetitif; skor IELTS min. 6.5 atau TOEFL iBT 79.',
+        syaratKhusus: 'Statement of Purpose (SoP); CV akademik; 3 surat rekomendasi; wawancara teknis akademik dengan fakultas KAUST (untuk S3 disarankan menghubungi calon pembimbing).',
+        tips: 'Setiap mahasiswa yang diterima masuk program S2 atau S3 di KAUST otomatis mendapatkan pendanaan penuh KAUST Fellowship tanpa perlu aplikasi terpisah.',
+        tags: [],
+        url: 'https://admissions.kaust.edu.sa'
+      },
+      {
+        id: 'gates-cambridge-uk',
+        nama: 'Gates Cambridge Scholarship',
+        penyelenggara: 'Bill & Melinda Gates Foundation',
+        negara: 'Inggris',
+        bendera: '🇬🇧',
+        wilayah: 'Eropa',
+        jenjang: ['S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka September – Desember / Januari (sesuai tenggat jurusan Cambridge)',
+        cakupan: 'Seluruh biaya kuliah University of Cambridge, tunjangan hidup £21.000/tahun, tiket pesawat PP, biaya visa dan IHS, serta dana pengembangan akademik dan keluarga.',
+        syaratUmum: 'Warga negara di luar Inggris (termasuk WNI); prestasi akademik luar biasa; kapasitas kepemimpinan dan komitmen meningkatkan kesejahteraan masyarakat.',
+        syaratKhusus: 'Mendaftar melalui portal admisi University of Cambridge; esai khusus Gates Cambridge (maks. 500 kata); proposal riset (khusus PhD); 2 referensi akademik + 1 referensi khusus Gates.',
+        tips: 'Pendaftaran beasiswa ini menyatu dalam formulir pendaftaran kuliah di University of Cambridge—pastikan memilih tenggat khusus pendanaan Gates Cambridge.',
+        tags: [],
+        url: 'https://www.gatescambridge.org'
+      },
+      {
+        id: 'garuda-ri',
+        nama: 'Beasiswa Garuda',
+        penyelenggara: 'Kemdiktisaintek RI',
+        negara: 'Indonesia (Studi Luar Negeri)',
+        bendera: '🇮🇩',
+        wilayah: 'Nasional RI',
+        jenjang: ['S1'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Mengikuti kalender seleksi perguruan tinggi luar negeri (Gelombang 1 & 2)',
+        cakupan: 'Biaya pendidikan penuh di universitas top dunia, biaya hidup bulanan, tiket pesawat PP, asuransi kesehatan, tunjangan buku, dan biaya kedatangan.',
+        syaratUmum: 'WNI siswa kelas 12 SMA/MA/SMK berprestasi akademik/non-akademik tingkat nasional maupun internasional yang diterima di perguruan tinggi tujuan.',
+        syaratKhusus: 'Wajib memiliki LoA Unconditional dari universitas luar negeri yang masuk daftar tujuan Beasiswa Garuda; esai rencana studi; seleksi administrasi dan wawancara.',
+        tips: 'Siapkan pendaftaran kampus luar negeri lebih awal sejak kelas 11/awal kelas 12 karena Beasiswa Garuda mensyaratkan bukti penerimaan (LoA) dari kampus tujuan.',
+        tags: [],
+        url: 'https://beasiswagaruda.kemdiktisaintek.go.id'
+      },
+      {
+        id: 'taiwanicdf-tw',
+        nama: 'TaiwanICDF International Higher Education Scholarship',
+        penyelenggara: 'TaiwanICDF',
+        negara: 'Taiwan',
+        bendera: '🇹🇼',
+        wilayah: 'Asia',
+        jenjang: ['S1', 'S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka Desember – 15 Maret setiap tahun',
+        cakupan: 'Biaya kuliah penuh, tiket pesawat PP kelas ekonomi, asrama mahasiswa, asuransi kesehatan, biaya buku teks, serta tunjangan hidup bulanan (NT$12.000–NT$17.000).',
+        syaratUmum: 'WNI; memenuhi syarat masuk universitas mitra TaiwanICDF di program berbahasa Inggris; bukti kemahiran bahasa Inggris sesuai ketentuan program studi.',
+        syaratKhusus: 'Wajib mendaftar dua jalur sekaligus: portal online TaiwanICDF dan pendaftaran admisi langsung ke universitas mitra tujuan sebelum tenggat 15 Maret.',
+        tips: 'Seluruh program studi di bawah payung TaiwanICDF diajarkan 100% dalam bahasa Inggris sehingga ramah bagi pelamar yang belum bisa berbahasa Mandarin.',
+        tags: [],
+        url: 'https://www.icdf.org.tw'
+      },
+      {
+        id: 'manaaki-nz',
+        nama: 'Manaaki New Zealand Scholarships',
+        penyelenggara: 'Pemerintah Selandia Baru (MFAT)',
+        negara: 'Selandia Baru',
+        bendera: '🇳🇿',
+        wilayah: 'Australia & Oseania',
+        jenjang: ['S1', 'S2', 'S3'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Buka 1 Februari – 28 Februari setiap tahun',
+        cakupan: 'Biaya kuliah penuh, tunjangan hidup mingguan NZ$531, tunjangan pendirian NZ$3.000, asuransi kesehatan dan perjalanan, tiket pesawat PP, serta bantuan riset.',
+        syaratUmum: 'WNI berdomisili di Indonesia minimal 2 tahun terakhir; pengalaman kerja min. 1 tahun penuh waktu (atau 2 tahun paruh waktu); prioritas kawasan Indonesia Timur.',
+        syaratKhusus: 'Tanpa LoA awal; tes psikometri & kemampuan bahasa Inggris daring pada tahap seleksi; esai kontribusi pembangunan; tidak wajib syarat IPK kaku di awal.',
+        tips: 'Pelamar dari kawasan Indonesia Timur (NTT, NTB, Maluku, Maluku Utara, Papua, dan Sulawesi) mendapat prioritas afirmasi tinggi pada skema Manaaki.',
+        tags: ['Tanpa LoA Awal'],
+        url: 'https://www.nzscholarships.govt.nz'
+      },
+      {
+        id: 'cgrsd-cpra-ca',
+        nama: 'Canada Tri-Agency CGRS-D & CPRA',
+        penyelenggara: 'Pemerintah Kanada (CIHR, NSERC, SSHRC)',
+        negara: 'Kanada',
+        bendera: '🇨🇦',
+        wilayah: 'Amerika',
+        jenjang: ['S3', 'Riset'],
+        pendanaan: 'Fully Funded',
+        jadwal: 'Tenggat internal universitas Kanada: September – November',
+        cakupan: 'Hibah riset doktoral CGRS-D sebesar CAD $40.000/tahun (hingga 3 tahun) atau postdoctoral CPRA sebesar CAD $70.000/tahun (2 tahun).',
+        syaratUmum: 'Terbuka bagi peneliti internasional (termasuk WNI) yang menempuh studi S3 atau riset pascadoktoral di institusi akademik Kanada yang memenuhi syarat.',
+        syaratKhusus: 'Proposal penelitian mendalam; rekam jejak publikasi dan kontribusi riset; surat dukungan/nominasi resmi dari universitas atau supervisor di Kanada.',
+        tips: 'Skema CGRS-D dan CPRA merupakan penyatuan resmi pemerintah Kanada yang menggantikan program Vanier CGS dan Banting Postdoctoral Fellowships.',
+        tags: [],
+        url: 'https://www.nserc-crsng.gc.ca'
+      }
+    ];
+
+    // 2. AUDITED CLOSED / NON-WNI PROGRAMS (11 PROGRAMS SAMPLE)
+    const AUDITED_PROGRAMS = [
+      {
+        nama: 'Orange Knowledge Programme (OKP) – Nuffic Belanda',
+        status: 'Ditutup Permanen',
+        statusColor: 'rose',
+        keterangan: 'Program resmi dihentikan oleh Pemerintah Belanda sejak 31 Desember 2024 dan tidak lagi membuka pendaftaran baru.',
+        rekomendasi: 'Gunakan NL Scholarship (eks-Holland Scholarship) atau Beasiswa LPDP skema Prioritas/Reguler ke universitas Belanda.'
+      },
+      {
+        nama: 'Destination Australia Scholarship',
+        status: 'Dihentikan Permanen',
+        statusColor: 'rose',
+        keterangan: 'Pemerintah Australia mengonfirmasi tidak ada lagi putaran pendanaan baru (no further funding rounds) pada portal resmi.',
+        rekomendasi: 'Alihkan target ke Australia Awards Scholarship (AAS) atau Research Training Program (RTP) langsung di kampus Australia.'
+      },
+      {
+        nama: 'Rhodes Scholarship (Jalur Global)',
+        status: 'Ditangguhkan Sementara',
+        statusColor: 'amber',
+        keterangan: 'Pendaftaran jalur Global bagi negara tanpa konstituensi khusus sedang ditangguhkan sehingga belum dapat dilamar WNI.',
+        rekomendasi: 'Gunakan Oxford Clarendon Fund, Weidenfeld-Hoffmann Scholarships, atau Jardine Foundation untuk kuliah di Oxford.'
+      },
+      {
+        nama: 'Robert S. McNamara Fellowships Program (Bank Dunia)',
+        status: 'Ditutup',
+        statusColor: 'rose',
+        keterangan: 'Laman resmi Bank Dunia menyatakan program fellowship ini telah ditutup dan tidak menerima aplikasi baru.',
+        rekomendasi: 'Pertimbangkan Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP) untuk jenjang S2.'
+      },
+      {
+        nama: 'Scholarship Programme for Christian Young People (SCYP – Hungaria)',
+        status: 'Tidak Layak WNI',
+        statusColor: 'amber',
+        keterangan: 'Berdasarkan ketentuan resmi Pemerintah Hungaria, Indonesia tidak masuk dalam daftar negara penerima skema SCYP.',
+        rekomendasi: 'Gunakan Stipendium Hungaricum yang memiliki kuota bilateral resmi untuk pelamar asal Indonesia.'
+      },
+      {
+        nama: 'Czech Government Scholarship for Developing Countries',
+        status: 'Tidak Layak WNI',
+        statusColor: 'amber',
+        keterangan: 'Indonesia tidak termasuk dalam daftar negara prioritas penerima pada siklus pendaftaran terkini.',
+        rekomendasi: 'Pertimbangkan Erasmus Mundus Joint Masters (EMJM) atau beasiswa bilateral kampus di Eropa Tengah.'
+      }
+    ];
+
+    // 3. STATE MANAGEMENT
+    let state = {
+      viewMode: 'hero', // 'hero' | 'results'
+      searchQuery: '',
+      jenjang: 'Semua',
+      wilayah: 'Semua',
+      pendanaan: 'Semua',
+      specialTags: [],
+      favoritesOnly: false,
+      bookmarks: JSON.parse(localStorage.getItem('scholarspace_bookmarks') || '[]'),
+      activeModalId: null
+    };
+
+    // 4. INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      updateFavBadge();
+      renderAuditList();
+
+      const heroInput = document.getElementById('heroSearchInput');
+      const dockedInput = document.getElementById('dockedSearchInput');
+
+      // Hero input listeners
+      heroInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        document.getElementById('heroClearBtn').classList.toggle('hidden', !val);
+        if (val.trim().length > 0) {
+          state.searchQuery = val;
+          dockedInput.value = val;
+          switchToResultsMode();
+          dockedInput.focus();
+        }
+      });
+
+      heroInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          triggerSearchFromHero();
+        }
+      });
+
+      // Docked input listeners
+      dockedInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        heroInput.value = e.target.value;
+        document.getElementById('dockedClearBtn').classList.toggle('hidden', !state.searchQuery);
+        renderResults();
+      });
+
+      // Close App Launcher when clicking outside
+      document.addEventListener('click', (e) => {
+        const popover = document.getElementById('appLauncherPopover');
+        const btn = document.getElementById('appLauncherBtn');
+        if (!popover.classList.contains('hidden') && !popover.contains(e.target) && !btn.contains(e.target)) {
+          closeAppLauncher();
+        }
+      });
+
+      // ESC key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['detailModal', 'auditModal', 'ebookModal', 'trainingModal'].forEach(closeModal);
+          closeAppLauncher();
+        }
+      });
+    });
+
+    // 5. VIEW TRANSITIONS (GOOGLE NEW TAB -> DOCKED RESULTS)
+    function switchToResultsMode() {
+      state.viewMode = 'results';
+      document.getElementById('heroView').classList.add('hidden');
+      document.getElementById('resultsView').classList.remove('hidden');
+
+      // Header transformation
+      document.getElementById('mainHeader').classList.add('border-slate-200/80');
+      document.getElementById('heroLeftBadge').classList.add('hidden');
+      document.getElementById('heroLeftBadge').classList.remove('md:flex');
+      document.getElementById('dockedLogoBtn').classList.remove('hidden');
+      document.getElementById('dockedLogoBtn').classList.add('flex');
+      document.getElementById('dockedSearchWrapper').classList.remove('hidden');
+
+      document.getElementById('dockedSearchInput').value = state.searchQuery;
+      document.getElementById('dockedClearBtn').classList.toggle('hidden', !state.searchQuery);
+
+      renderResults();
+    }
+
+    function switchToHeroMode() {
+      state.viewMode = 'hero';
+      document.getElementById('resultsView').classList.add('hidden');
+      document.getElementById('heroView').classList.remove('hidden');
+
+      // Restore Header
+      document.getElementById('mainHeader').classList.remove('border-slate-200/80');
+      document.getElementById('heroLeftBadge').classList.remove('hidden');
+      document.getElementById('heroLeftBadge').classList.add('md:flex');
+      document.getElementById('dockedLogoBtn').classList.add('hidden');
+      document.getElementById('dockedLogoBtn').classList.remove('flex');
+      document.getElementById('dockedSearchWrapper').classList.add('hidden');
+
+      document.getElementById('heroSearchInput').value = state.searchQuery;
+      document.getElementById('heroClearBtn').classList.toggle('hidden', !state.searchQuery);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerSearchFromHero() {
+      state.searchQuery = document.getElementById('heroSearchInput').value;
+      switchToResultsMode();
+    }
+
+    function showAllScholarships() {
+      resetAllFilters(false);
+      switchToResultsMode();
+    }
+
+    function clearHeroInput() {
+      document.getElementById('heroSearchInput').value = '';
+      document.getElementById('heroClearBtn').classList.add('hidden');
+      state.searchQuery = '';
+      document.getElementById('heroSearchInput').focus();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('dockedSearchInput').value = '';
+      document.getElementById('heroSearchInput').value = '';
+      document.getElementById('dockedClearBtn').classList.add('hidden');
+      renderResults();
+    }
+
+    // 6. QUICK SHORTCUTS & FILTER LOGIC
+    function applyQuickShortcut(preset) {
+      resetAllFilters(false);
+      if (preset.jenjang) {
+        state.jenjang = preset.jenjang;
+        document.getElementById('filterJenjang').value = preset.jenjang;
+      }
+      if (preset.pendanaan) {
+        state.pendanaan = preset.pendanaan;
+        document.getElementById('filterPendanaan').value = preset.pendanaan;
+      }
+      if (preset.wilayah) {
+        state.wilayah = preset.wilayah;
+        document.getElementById('filterWilayah').value = preset.wilayah;
+      }
+      if (preset.regionGroup) {
+        state.wilayah = preset.regionGroup;
+        document.getElementById('filterWilayah').value = preset.regionGroup;
+      }
+      if (preset.tag) {
+        state.specialTags = [preset.tag];
+      }
+      switchToResultsMode();
+    }
+
+    function toggleSpecialTag(tagName) {
+      const idx = state.specialTags.indexOf(tagName);
+      if (idx > -1) {
+        state.specialTags.splice(idx, 1);
+      } else {
+        state.specialTags.push(tagName);
+      }
+      renderResults();
+    }
+
+    function toggleFavoritesFilter() {
+      state.favoritesOnly = !state.favoritesOnly;
+      renderResults();
+    }
+
+    function openFavoritesView() {
+      resetAllFilters(false);
+      state.favoritesOnly = true;
+      switchToResultsMode();
+    }
+
+    function resetAllFilters(shouldRender = true) {
+      state.searchQuery = '';
+      state.jenjang = 'Semua';
+      state.wilayah = 'Semua';
+      state.pendanaan = 'Semua';
+      state.specialTags = [];
+      state.favoritesOnly = false;
+
+      document.getElementById('heroSearchInput').value = '';
+      document.getElementById('dockedSearchInput').value = '';
+      document.getElementById('dockedClearBtn').classList.add('hidden');
+      document.getElementById('filterJenjang').value = 'Semua';
+      document.getElementById('filterWilayah').value = 'Semua';
+      document.getElementById('filterPendanaan').value = 'Semua';
+
+      if (shouldRender) renderResults();
+    }
+
+    function syncFilterStyles() {
+      state.jenjang = document.getElementById('filterJenjang').value;
+      state.wilayah = document.getElementById('filterWilayah').value;
+      state.pendanaan = document.getElementById('filterPendanaan').value;
+
+      // Update chip active styles
+      const ieltsChip = document.getElementById('chipTanpaIelts');
+      const loaChip = document.getElementById('chipTanpaLoa');
+      const favChip = document.getElementById('chipFavoritesOnly');
+
+      const activeChipClass = 'bg-navy-900 text-white border-navy-900';
+      const inactiveChipClass = 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+
+      ieltsChip.className = `shrink-0 text-xs font-semibold px-3 py-2 rounded-xl border transition ${state.specialTags.includes('Tanpa IELTS') ? activeChipClass : inactiveChipClass}`;
+      loaChip.className = `shrink-0 text-xs font-semibold px-3 py-2 rounded-xl border transition ${state.specialTags.includes('Tanpa LoA Awal') ? activeChipClass : inactiveChipClass}`;
+      favChip.className = `shrink-0 text-xs font-semibold px-3 py-2 rounded-xl border transition ${state.favoritesOnly ? 'bg-amber-500 text-white border-amber-500' : inactiveChipClass}`;
+
+      const hasActiveFilter =
+        state.searchQuery.trim() !== '' ||
+        state.jenjang !== 'Semua' ||
+        state.wilayah !== 'Semua' ||
+        state.pendanaan !== 'Semua' ||
+        state.specialTags.length > 0 ||
+        state.favoritesOnly;
+
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasActiveFilter);
+    }
+
+    function renderResults() {
+      syncFilterStyles();
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = SCHOLARSHIPS.filter((item) => {
+        // Favorites check
+        if (state.favoritesOnly && !state.bookmarks.includes(item.id)) {
+          return false;
+        }
+        // Jenjang check
+        if (state.jenjang !== 'Semua' && !item.jenjang.includes(state.jenjang)) {
+          return false;
+        }
+        // Wilayah check
+        if (state.wilayah !== 'Semua') {
+          if (state.wilayah === 'AsiaEropa') {
+            if (item.wilayah !== 'Asia' && item.wilayah !== 'Eropa') return false;
+          } else if (item.wilayah !== state.wilayah) {
+            return false;
+          }
+        }
+        // Pendanaan check
+        if (state.pendanaan !== 'Semua' && item.pendanaan !== state.pendanaan) {
+          return false;
+        }
+        // Special tags check
+        if (state.specialTags.length > 0) {
+          const hasAllTags = state.specialTags.every((t) => item.tags.includes(t));
+          if (!hasAllTags) return false;
+        }
+        // Free text search across all fields
+        if (query) {
+          const searchableText = [
+            item.nama,
+            item.penyelenggara,
+            item.negara,
+            item.wilayah,
+            item.jenjang.join(' '),
+            item.pendanaan,
+            item.cakupan,
+            item.syaratUmum,
+            item.syaratKhusus,
+            item.tips,
+            item.tags.join(' ')
+          ].join(' ').toLowerCase();
+          if (!searchableText.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('scholarshipGrid');
+      const emptyState = document.getElementById('emptyResultsState');
+      const countText = document.getElementById('resultsCountText');
+
+      countText.textContent = state.favoritesOnly
+        ? `Menampilkan ${filtered.length} beasiswa favorit tersimpan`
+        : `Menampilkan ${filtered.length} program unggulan terverifikasi`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((item) => {
+        const isBookmarked = state.bookmarks.includes(item.id);
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 hover:border-navy-800/40 hover:shadow-lg transition-all duration-200 p-5 flex flex-col justify-between group animate-fade-up">
+            <div>
+              <!-- Card Header: Country & Bookmark -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full">
+                  <span>${item.bendera}</span>
+                  <span>${item.negara}</span>
+                </span>
+                <button
+                  onclick="toggleBookmark('${item.id}', event)"
+                  class="w-8 h-8 rounded-full flex items-center justify-center border transition ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-500' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-500'}"
+                  title="${isBookmarked ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}"
+                >
+                  ${isBookmarked ? '★' : '☆'}
+                </button>
+              </div>
+
+              <!-- Title & Organizer -->
+              <h3 onclick="openScholarshipDetail('${item.id}')" class="text-base sm:text-lg font-extrabold text-navy-900 group-hover:text-navy-700 leading-snug cursor-pointer transition">
+                ${item.nama}
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${item.penyelenggara}</p>
+
+              <!-- Badges: Jenjang & Funding & Special Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-3.5">
+                ${item.jenjang.map(j => `<span class="text-[11px] font-bold bg-blue-50 text-navy-800 px-2 py-0.5 rounded-md">${j}</span>`).join('')}
+                <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md">${item.pendanaan}</span>
+                ${item.tags.map(t => `<span class="text-[11px] font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded-md">${t}</span>`).join('')}
+              </div>
+
+              <!-- Schedule Snippet -->
+              <p class="text-xs text-slate-600 mt-3.5 pt-3 border-t border-slate-100 flex items-start gap-1.5">
+                <span class="shrink-0">🗓️</span>
+                <span class="line-clamp-2">${item.jadwal}</span>
+              </p>
+            </div>
+
+            <!-- Card Footer CTA -->
+            <div class="mt-4 pt-2 flex items-center justify-between gap-2">
+              <button
+                onclick="openScholarshipDetail('${item.id}')"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-navy-900 text-navy-900 hover:text-white text-xs font-bold border border-slate-200/80 hover:border-navy-900 transition"
+              >
+                Lihat Syarat & Detail
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 7. DETAIL MODAL & BOOKMARKING
+    function openScholarshipDetail(id) {
+      const item = SCHOLARSHIPS.find((s) => s.id === id);
+      if (!item) return;
+
+      state.activeModalId = id;
+      document.getElementById('modalCountryBadge').textContent = `${item.bendera} ${item.negara} • ${item.wilayah}`;
+      document.getElementById('modalTitle').textContent = item.nama;
+      document.getElementById('modalOrganizer').textContent = item.penyelenggara;
+      document.getElementById('modalSchedule').textContent = item.jadwal;
+      document.getElementById('modalCoverage').textContent = item.cakupan;
+      document.getElementById('modalGeneralReq').textContent = item.syaratUmum;
+      document.getElementById('modalSpecialReq').textContent = item.syaratKhusus;
+      document.getElementById('modalTips').textContent = item.tips;
+      document.getElementById('modalOfficialLink').href = item.url;
+
+      const badgesHtml = [
+        ...item.jenjang.map(j => `<span class="text-xs font-bold bg-blue-50 text-navy-800 border border-blue-100 px-2.5 py-1 rounded-lg">Jenjang ${j}</span>`),
+        `<span class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg">${item.pendanaan}</span>`,
+        ...item.tags.map(t => `<span class="text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg">${t}</span>`)
+      ].join('');
+      document.getElementById('modalBadgesRow').innerHTML = badgesHtml;
+
+      updateModalBookmarkBtn();
+      openModal('detailModal');
+    }
+
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      const idx = state.bookmarks.indexOf(id);
+      if (idx > -1) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Dihapus dari daftar Favorit');
+      } else {
+        state.bookmarks.push(id);
+        showToast('★ Disimpan ke Favorit Saya');
+      }
+      localStorage.setItem('scholarspace_bookmarks', JSON.stringify(state.bookmarks));
+      updateFavBadge();
+      if (state.viewMode === 'results') renderResults();
+      if (state.activeModalId === id) updateModalBookmarkBtn();
+    }
+
+    function toggleCurrentModalBookmark() {
+      if (state.activeModalId) {
+        toggleBookmark(state.activeModalId);
+      }
+    }
+
+    function updateModalBookmarkBtn() {
+      const isSaved = state.bookmarks.includes(state.activeModalId);
+      document.getElementById('modalBookmarkIcon').textContent = isSaved ? '★' : '☆';
+      document.getElementById('modalBookmarkLabel').textContent = isSaved ? 'Tersimpan di Favorit' : 'Simpan Favorit';
+    }
+
+    function updateFavBadge() {
+      document.getElementById('favCountBadge').textContent = state.bookmarks.length;
+    }
+
+    function copyCurrentScholarshipInfo() {
+      const item = SCHOLARSHIPS.find((s) => s.id === state.activeModalId);
+      if (!item) return;
+      const summary = `🎓 *${item.nama}* (${item.negara})\n• Penyelenggara: ${item.penyelenggara}\n• Jenjang: ${item.jenjang.join(', ')} (${item.pendanaan})\n• Jadwal: ${item.jadwal}\n• Situs Resmi: ${item.url}\n\n_Sumber: ScholarSpace (by Third Space)_`;
+      
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('📋 Ringkasan info beasiswa berhasil disalin!');
+    }
+
+    // 8. AUDIT LIST RENDERER
+    function renderAuditList() {
+      const container = document.getElementById('auditListContainer');
+      container.innerHTML = AUDITED_PROGRAMS.map((item) => {
+        const badgeStyle = item.statusColor === 'rose'
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : 'bg-amber-50 text-amber-800 border-amber-200';
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-slate-900">${item.nama}</h4>
+              <span class="text-[11px] font-bold border px-2.5 py-0.5 rounded-full ${badgeStyle}">${item.status}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.keterangan}</p>
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-xs text-emerald-900">
+              <strong>Rekomendasi Pengganti:</strong> ${item.rekomendasi}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 9. E-BOOK & TRAINING FORMS
+    function handleEbookSubmit(e) {
+      e.preventDefault();
+      document.getElementById('ebookDownloadForm').classList.add('hidden');
+      document.getElementById('ebookUnlockedBox').classList.remove('hidden');
+      showToast('Akses E-Book Ber-ISBN berhasil dibuka!');
+    }
+
+    function selectTrainingInquiry(programLabel) {
+      const input = document.getElementById('inquiryProgramInput');
+      input.value = programLabel;
+      input.focus();
+    }
+
+    function handleTrainingInquiry(e) {
+      e.preventDefault();
+      closeModal('trainingModal');
+      showToast('✅ Permintaan terkirim! Tim Third Space akan segera menghubungi Anda.');
+    }
+
+    // 10. MODAL & POPOVER HELPERS
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function toggleAppLauncher(event) {
+      event.stopPropagation();
+      document.getElementById('appLauncherPopover').classList.toggle('hidden');
+    }
+
+    function closeAppLauncher() {
+      document.getElementById('appLauncherPopover').classList.add('hidden');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
